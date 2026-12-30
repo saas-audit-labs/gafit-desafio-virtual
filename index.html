@@ -4,474 +4,1262 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#09090B" />
-  <title>G.A.Fit - Desafio Virtual | 30 dias em movimento</title>
+  <title>G.A.Fit — Desafio Virtual: 30 Dias em Movimento</title>
   <style>
     :root {
       --bg: #09090B;
       --card: #121216;
+      --card-2: #18181D;
       --border: #27272A;
-      --text: #F4F4F5;
+      --text: #FAFAFA;
       --muted: #A1A1AA;
-      --accent: #EF4444;
-      --accent-dark: #DC2626;
-      --ok: #22C55E;
+      --red: #EF4444;
+      --red-dark: #DC2626;
+      --green: #22C55E;
+      --yellow: #F59E0B;
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
-      padding-bottom: 84px;
+      line-height: 1.45;
+      padding-bottom: 92px;
+      min-height: 100vh;
     }
+
+    /* Header */
     header {
-      padding: 16px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
       position: sticky;
       top: 0;
-      background: rgba(9, 9, 11, 0.94);
-      backdrop-filter: blur(8px);
-      z-index: 20;
+      z-index: 40;
+      background: rgba(9, 9, 11, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
+
     .brand {
-      font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: 0.3px;
-      user-select: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
       cursor: pointer;
+      user-select: none;
     }
-    .brand span { color: var(--accent); }
-    .badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 10px;
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--red), #991B1B);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 14px;
+      letter-spacing: -0.5px;
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.25);
+    }
+
+    .brand-text strong { display: block; font-size: 15px; line-height: 1.1; }
+    .brand-text span { font-size: 11px; color: var(--muted); }
+
+    .gps-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
       border-radius: 999px;
-      background: #1F1F23;
-      border: 1px solid var(--border);
-      color: var(--text);
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
     }
-    main { max-width: 520px; margin: 0 auto; padding: 16px; }
+
+    .gps-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    main {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Typography */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 16px;
       margin-bottom: 14px;
     }
-    h1 { font-size: 1.45rem; margin: 0 0 6px; line-height: 1.25; }
-    h2 { font-size: 1.05rem; margin: 0 0 10px; }
-    p { margin: 0 0 10px; color: var(--muted); font-size: 0.92rem; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .hero {
+      background: radial-gradient(circle at top right, rgba(239, 68, 68, 0.18), transparent 60%), var(--card);
+      border: 1px solid rgba(239, 68, 68, 0.28);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--red);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    h1 { font-size: 26px; line-height: 1.15; font-weight: 900; margin-bottom: 8px; }
+    h2 { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
+    h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .small { font-size: 12px; color: var(--muted); }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
     .stat {
-      background: #18181B;
+      background: var(--card-2);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
+      border-radius: 12px;
+      padding: 10px 8px;
       text-align: center;
     }
-    .stat strong { display: block; font-size: 1.25rem; color: var(--text); }
-    .stat span { font-size: 0.75rem; color: var(--muted); }
-    label {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin: 10px 0 4px;
-      font-weight: 600;
+
+    .stat strong { display: block; font-size: 17px; font-weight: 900; color: var(--text); }
+    .stat span { font-size: 11px; color: var(--muted); }
+
+    /* SVG Route */
+    .route-box {
+      margin: 14px 0 6px;
+      background: #0D0D11;
+      border: 1px dashed #2E2E35;
+      border-radius: 12px;
+      padding: 10px 12px 6px;
     }
-    input, select {
-      width: 100%;
-      min-height: 48px;
-      padding: 0 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #09090B;
-      color: var(--text);
-      font-size: 1rem;
-    }
-    input:focus, select:focus { outline: none; border-color: var(--accent); }
-    button {
-      width: 100%;
-      min-height: 48px;
-      border-radius: 10px;
-      border: none;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.98rem;
-      cursor: pointer;
-      margin-top: 12px;
-    }
-    button:active { background: var(--accent-dark); transform: scale(0.99); }
-    button.secondary {
-      background: #1F1F23;
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-    .msg {
+
+    /* Steps */
+    .steps { display: grid; gap: 10px; }
+    .step {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--card-2);
+      border-radius: 12px;
       padding: 12px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      margin-top: 12px;
-      display: none;
     }
-    .msg.ok { display: block; background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.4); color: #86EFAC; }
-    .msg.err { display: block; background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.4); color: #FCA5A5; }
-    .tab-section { display: none; }
-    .tab-section.active { display: block; }
-    .pill {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: rgba(239,68,68,0.16);
-      color: #FCA5A5;
-      margin-bottom: 8px;
+    .step-num {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(239, 68, 68, 0.16);
+      color: var(--red);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 13px;
     }
-    .tag-popular {
-      display: inline-block;
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 2px 7px;
+
+    /* Chips / Selectors */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+    .choice-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 10px;
+      position: relative;
+    }
+    .choice-card.featured { border-color: var(--red); background: rgba(239, 68, 68, 0.08); }
+    .badge-top {
+      position: absolute;
+      top: -9px;
+      right: 10px;
+      background: var(--red);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(239,68,68,0.2);
-      color: #FCA5A5;
-      margin-left: 6px;
-      vertical-align: middle;
+      text-transform: uppercase;
     }
-    .list-item {
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
+
+    /* Buttons */
+    button, .btn {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 12px;
+      border: none;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+    button:active, .btn:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary { background: var(--red); color: #fff; }
+    .btn-green { background: var(--green); color: #052e16; }
+    .btn-ghost { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-sm { min-height: 40px; font-size: 13px; padding: 0 12px; border-radius: 10px; }
+
+    /* Forms */
+    label.field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 12px 0 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      padding: 0 12px;
+      font-size: 15px;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--red); }
+
+    .checkbox-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin: 14px 0;
+      padding: 12px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-height: 22px;
+      margin-top: 2px;
+      accent-color: var(--red);
+    }
+
+    /* Alerts & Toast */
+    .alert {
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin: 10px 0;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+    }
+    .alert.ok { border-color: rgba(34, 197, 94, 0.45); background: rgba(34, 197, 94, 0.1); color: #bbf7d0; }
+    .alert.err { border-color: rgba(239, 68, 68, 0.45); background: rgba(239, 68, 68, 0.1); color: #fecaca; }
+    .alert.warn { border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.1); color: #fde68a; }
+
+    /* GPS Panel */
+    .gps-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .metric-box {
+      background: #0D0D11;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 6px;
+      text-align: center;
+    }
+    .metric-box strong { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+    .metric-box span { font-size: 11px; color: var(--muted); }
+
+    /* Progress bar */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #27272A;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 4px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--red), var(--green));
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    /* Ranking & ADM rows */
+    .list-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      font-size: 0.9rem;
+      gap: 10px;
+      padding: 12px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 8px;
     }
-    .list-item:last-child { border-bottom: none; }
-    .price-col { text-align: right; white-space: nowrap; }
-    .price-col small { display: block; color: var(--muted); font-size: 0.72rem; }
-    .bottom-nav {
+    .pos-badge {
+      min-width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #27272A;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 13px;
+    }
+    .pos-1 { background: #F59E0B; color: #09090B; }
+    .pos-2 { background: #D4D4D8; color: #09090B; }
+    .pos-3 { background: #B45309; color: #fff; }
+
+    /* Bottom Nav */
+    nav.bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: #0F0F12;
+      z-index: 50;
+      background: rgba(12, 12, 15, 0.96);
+      backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      z-index: 30;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
     }
+
     .nav-btn {
       background: transparent;
-      border: none;
       color: var(--muted);
-      min-height: 60px;
-      margin: 0;
-      border-radius: 0;
-      font-size: 0.76rem;
-      font-weight: 600;
-      display: flex;
+      min-height: 52px;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
       gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 10px;
     }
-    .nav-btn.active { color: var(--accent); }
-    .nav-btn span.ico { font-size: 1.15rem; }
+    .nav-btn .ico { font-size: 18px; line-height: 1; }
+    .nav-btn.active { color: var(--red); background: rgba(239, 68, 68, 0.1); }
+
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
+
+  <!-- TOPO -->
   <header>
-    <div class="brand" id="brandTap">G.A.Fit <span>Desafio Virtual</span></div>
-    <div class="badge" id="loteBadge">Carregando...</div>
+    <div class="brand" id="logoTap" title="G.A.Fit Desafio Virtual">
+      <div class="brand-badge">GA</div>
+      <div class="brand-text">
+        <strong>G.A.Fit Desafio Virtual</strong>
+        <span>30 dias em movimento · Ingá/PB</span>
+      </div>
+    </div>
+    <div class="gps-pill"><span class="gps-dot"></span> GPS PRONTO</div>
   </header>
 
   <main>
-    <!-- ABA INÍCIO -->
-    <section id="tab-inicio" class="tab-section active">
-      <div class="card">
-        <div class="pill" id="edicaoNome">30 dias em movimento</div>
-        <h1>Corra ou caminhe no seu ritmo e feche a meta em 30 dias</h1>
-        <p id="edicaoPeriodo">Edição Teste: 12/01/2027 a 10/02/2027 • Retirada de medalha na G.A.Fit-Academia (Ingá/PB).</p>
-        <div class="grid-2">
+    <!-- ==================== ABA: INÍCIO ==================== -->
+    <section id="tab-inicio" class="tab-panel active">
+      <div class="card hero">
+        <div class="eyebrow">Edição Teste · 12/01 a 10/02/2027</div>
+        <h1>Seu próximo km começa aqui.</h1>
+        <p class="muted">Caminhe ou corra onde quiser, registre pelo GPS ao vivo direto no celular e acompanhe sua evolução com a comunidade da G.A.Fit-Academia.</p>
+
+        <!-- Trajeto / Jornada em SVG leve -->
+        <div class="route-box">
+          <svg viewBox="0 0 320 56" width="100%" height="56" aria-label="Linha de trajeto do desafio">
+            <path d="M 18 38 Q 75 6, 130 30 T 240 26 T 302 18" fill="none" stroke="#27272A" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 6"/>
+            <path d="M 18 38 Q 75 6, 130 30 T 240 26" fill="none" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="18" cy="38" r="6" fill="#22C55E"/>
+            <text x="18" y="53" fill="#A1A1AA" font-size="9" text-anchor="middle" font-weight="700">12/01</text>
+            <circle cx="130" cy="30" r="4" fill="#EF4444"/>
+            <text x="130" y="48" fill="#A1A1AA" font-size="9" text-anchor="middle">CHECKPOINT</text>
+            <circle cx="302" cy="18" r="6" fill="#FAFAFA" stroke="#EF4444" stroke-width="2.5"/>
+            <text x="296" y="36" fill="#FAFAFA" font-size="9" text-anchor="middle" font-weight="700">10/02</text>
+          </svg>
+        </div>
+
+        <div class="stats-grid">
           <div class="stat">
-            <strong id="vagasRestantes">--</strong>
-            <span>Vagas restantes</span>
+            <strong id="statSocial">12/01</strong>
+            <span id="statSocialLabel">Largada oficial</span>
           </div>
           <div class="stat">
-            <strong id="cardDireitoValor">12/01</strong>
-            <span id="cardDireitoLabel">Largada oficial</span>
+            <strong id="statVagas">50</strong>
+            <span>Vagas totais</span>
+          </div>
+          <div class="stat">
+            <strong>30</strong>
+            <span>Dias de foco</span>
           </div>
         </div>
-        <button onclick="mudarAba('inscricao')">Quero me inscrever</button>
+
+        <div style="margin-top: 14px; display: grid; gap: 8px;">
+          <button class="btn-primary" onclick="irParaAba('inscrever')">Garantir minha vaga</button>
+          <a id="btnWhatsDuvida" class="btn btn-ghost" href="https://wa.me/5583999999999?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20G.A.Fit%20Desafio%20Virtual." target="_blank" rel="noopener">
+            Tirar dúvida no WhatsApp
+          </a>
+        </div>
       </div>
 
-      <div class="card">
-        <h2>Ritmos disponíveis</h2>
-        <div id="listaRitmos"><p>Carregando ritmos...</p></div>
+      <!-- Áudio curto opcional (NotebookLM Studio / Cloudflare R2) -->
+      <div id="audioCard" class="card hidden">
+        <div class="eyebrow" style="color: var(--green);">Áudio rápido · 1 min</div>
+        <h3>Ouça como funciona o desafio</h3>
+        <audio id="audioBoasVindas" controls preload="none" style="width: 100%; margin-top: 8px; height: 42px;"></audio>
       </div>
 
+      <!-- Como funciona em 3 passos -->
       <div class="card">
-        <h2>Kits da edição</h2>
-        <div id="listaKits"><p>Carregando kits...</p></div>
+        <h2>Como funciona em 3 passos</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div>
+              <h3>Escolha seu ritmo e kit</h3>
+              <p class="small">Metas pensadas para encaixar na sua rotina, sem pressão.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div>
+              <h3>Registre com GPS ao vivo ou manual</h3>
+              <p class="small">Aperte iniciar no celular ao caminhar/correr ou lance um print/km.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div>
+              <h3>Suba no Ranking e conquiste</h3>
+              <p class="small">Validação simples pela G.A.Fit-Academia em Ingá/PB.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ritmos -->
+      <div class="card">
+        <h2>Escolha seu ritmo por treino</h2>
+        <p class="small" style="margin-bottom: 10px;">Meta diária leve para manter a constância nos 30 dias:</p>
+        <div class="grid-3">
+          <div class="choice-card" style="text-align: center;">
+            <strong style="font-size: 20px; color: var(--red);">3 km</strong>
+            <div class="small">por treino</div>
+            <div style="font-size: 11px; margin-top: 4px; font-weight: 700;">Total: 60 km</div>
+          </div>
+          <div class="choice-card" style="text-align: center;">
+            <strong style="font-size: 20px; color: var(--red);">5 km</strong>
+            <div class="small">por treino</div>
+            <div style="font-size: 11px; margin-top: 4px; font-weight: 700;">Total: 100 km</div>
+          </div>
+          <div class="choice-card" style="text-align: center;">
+            <strong style="font-size: 20px; color: var(--red);">10 km</strong>
+            <div class="small">por treino</div>
+            <div style="font-size: 11px; margin-top: 4px; font-weight: 700;">Total: 160 km</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kits -->
+      <div class="card">
+        <h2>Escolha seu kit</h2>
+        <div class="grid-2" style="margin-top: 12px;">
+          <div class="choice-card">
+            <h3>Kit Digital</h3>
+            <strong style="font-size: 22px;">R$ 29,90</strong>
+            <div style="color: var(--green); font-size: 12px; font-weight: 800;">~ R$ 1,00 / dia</div>
+            <p class="small" style="margin-top: 6px;">Acesso ao app, GPS, Ranking e certificado digital.</p>
+          </div>
+          <div class="choice-card featured">
+            <span class="badge-top">Mais escolhido</span>
+            <h3>Kit Medalha</h3>
+            <strong style="font-size: 22px;">R$ 49,90</strong>
+            <div style="color: var(--green); font-size: 12px; font-weight: 800;">~ R$ 1,66 / dia</div>
+            <p class="small" style="margin-top: 6px;">Tudo do Digital + medalha física (retirada na G.A.Fit Ingá/PB).</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ABA INSCRIÇÃO -->
-    <section id="tab-inscricao" class="tab-section">
+    <!-- ==================== ABA: INSCREVER ==================== -->
+    <section id="tab-inscrever" class="tab-panel">
       <div class="card">
-        <h2>Fazer Inscrição</h2>
-        <p>Preencha seus dados para reservar sua vaga e receber as instruções de Pix.</p>
+        <div class="eyebrow">Lote 1 · 20 vagas iniciais</div>
+        <h2>Fazer minha inscrição</h2>
+        <p class="small">Preencha seus dados para gerar seu acesso à Minha Área e ao pagamento Pix.</p>
+
         <form id="formInscricao">
-          <label for="nome">Nome completo</label>
-          <input id="nome" required placeholder="Seu nome" />
+          <label class="field-label" for="insNome">Nome completo</label>
+          <input id="insNome" type="text" required minlength="3" placeholder="Ex: Maria Silva (ou TESTE ADM)" />
 
-          <label for="whatsapp">WhatsApp (com DDD)</label>
-          <input id="whatsapp" required inputmode="tel" placeholder="83999999999" />
+          <label class="field-label" for="insWhats">WhatsApp (com DDD)</label>
+          <input id="insWhats" type="tel" required placeholder="Ex: 83999999999" />
 
-          <label for="cidade">Cidade / Estado</label>
-          <input id="cidade" required value="Ingá/PB" />
+          <label class="field-label" for="insCidade">Cidade / UF</label>
+          <input id="insCidade" type="text" required placeholder="Ex: Ingá - PB" value="Ingá - PB" />
 
-          <label for="ritmo">Escolha seu ritmo</label>
-          <select id="ritmo" required>
-            <option value="3K">3K - Começando (3 km por treino)</option>
-            <option value="5K">5K - Evoluindo (5 km por treino)</option>
-            <option value="10K">10K - Forte (10 km por treino)</option>
-          </select>
+          <div class="grid-2">
+            <div>
+              <label class="field-label" for="insRitmo">Ritmo (meta)</label>
+              <select id="insRitmo" required>
+                <option value="3K">3 km/treino (60 km)</option>
+                <option value="5K" selected>5 km/treino (100 km)</option>
+                <option value="10K">10 km/treino (160 km)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="insKit">Kit</label>
+              <select id="insKit" required>
+                <option value="MEDALHA" selected>Medalha (R$ 49,90)</option>
+                <option value="DIGITAL">Digital (R$ 29,90)</option>
+              </select>
+            </div>
+          </div>
 
-          <label for="kit">Escolha seu kit</label>
-          <select id="kit" required>
-            <option value="MEDALHA">Kit Medalha (retirada em Ingá/PB) - R$ 49,90</option>
-            <option value="DIGITAL">Kit Digital - R$ 29,90</option>
-          </select>
+          <div class="grid-2">
+            <div>
+              <label class="field-label" for="insModo">Como prefere registrar?</label>
+              <select id="insModo">
+                <option value="GPS ao vivo">GPS ao vivo (app)</option>
+                <option value="Manual">Registro manual</option>
+                <option value="Ainda não sei">Ainda não sei</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="insDupla">Código dupla (opcional)</label>
+              <input id="insDupla" type="text" placeholder="Se tiver" />
+            </div>
+          </div>
 
-          <label for="senha">Crie uma senha numérica (para acessar seus treinos)</label>
-          <input id="senha" required type="password" inputmode="numeric" minlength="4" placeholder="Ex.: 1234" />
+          <label class="field-label" for="insSenha">Crie uma senha (mín. 4 caracteres)</label>
+          <input id="insSenha" type="password" required minlength="4" placeholder="Para entrar na Minha Área" />
 
-          <label for="codigo_dupla">Código de dupla (opcional)</label>
-          <input id="codigo_dupla" placeholder="Se tiver, digite aqui" />
+          <label class="checkbox-row">
+            <input id="insAceite" type="checkbox" required />
+            <span>Li e aceito o <strong>regulamento e o termo de saúde</strong>, confirmando que estou apto(a) para praticar caminhada ou corrida.</span>
+          </label>
 
-          <button type="submit" id="btnInscrever">Confirmar pré-inscrição</button>
-          <div id="msgInscricao" class="msg"></div>
+          <div id="insMsg"></div>
+          <button id="btnInscrever" type="submit" class="btn-primary">Confirmar inscrição</button>
         </form>
       </div>
     </section>
 
-    <!-- ABA RANKING -->
-    <section id="tab-ranking" class="tab-section">
-      <div class="card">
-        <h2>Ranking Geral</h2>
-        <p>Atualizado conforme os treinos aprovados.</p>
-        <div id="listaRanking"><p>Carregando ranking...</p></div>
-        <button class="secondary" onclick="carregarRanking()">Atualizar ranking</button>
+    <!-- ==================== ABA: MINHA ÁREA (GPS + MANUAL) ==================== -->
+    <section id="tab-area" class="tab-panel">
+      <!-- Login -->
+      <div id="areaLoginCard" class="card">
+        <div class="eyebrow">Acesso do atleta</div>
+        <h2>Entrar na Minha Área</h2>
+        <p class="small">Use o WhatsApp e a senha cadastrados na sua inscrição.</p>
+        <form id="formLoginAtleta">
+          <label class="field-label" for="logWhats">WhatsApp</label>
+          <input id="logWhats" type="tel" required placeholder="83999999999" />
+          <label class="field-label" for="logSenha">Senha</label>
+          <input id="logSenha" type="password" required placeholder="Sua senha" />
+          <div id="logMsg"></div>
+          <button id="btnLoginAtleta" type="submit" class="btn-primary" style="margin-top: 12px;">Entrar</button>
+        </form>
+      </div>
+
+      <!-- Painel logado -->
+      <div id="areaLogada" class="hidden">
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;">
+            <div>
+              <div class="eyebrow" id="atletaStatus">STATUS</div>
+              <h2 id="atletaNome" style="margin-bottom: 2px;">Atleta</h2>
+              <div class="small" id="atletaMetaInfo">Ritmo · Kit</div>
+            </div>
+            <button class="btn-ghost btn-sm" style="width: auto;" onclick="sairAtleta()">Sair</button>
+          </div>
+
+          <div style="margin-top: 12px;">
+            <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700;">
+              <span id="atletaKmTexto">0,0 km</span>
+              <span id="atletaPctTexto" style="color: var(--green);">0%</span>
+            </div>
+            <div class="progress-track"><div id="atletaBar" class="progress-fill"></div></div>
+          </div>
+
+          <div id="atletaPagamentoBox" class="alert warn hidden" style="margin-top: 12px;"></div>
+        </div>
+
+        <!-- GPS AO VIVO -->
+        <div class="card" style="border-color: rgba(34, 197, 94, 0.35);">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <div class="eyebrow" style="color: var(--green);">Recomendado</div>
+              <h2>GPS ao Vivo</h2>
+            </div>
+            <span id="gpsEstadoTag" class="small" style="font-weight: 800; color: var(--muted);">Parado</span>
+          </div>
+
+          <div class="gps-metrics">
+            <div class="metric-box">
+              <strong id="gpsKm">0.00</strong>
+              <span>km</span>
+            </div>
+            <div class="metric-box">
+              <strong id="gpsTempo">00:00</strong>
+              <span>tempo</span>
+            </div>
+            <div class="metric-box">
+              <strong id="gpsPace">--:--</strong>
+              <span>min/km</span>
+            </div>
+          </div>
+
+          <div id="gpsAviso" class="small" style="margin-bottom: 10px;">
+            Mantenha a tela acesa durante a caminhada ou corrida curta para captar melhor o sinal do GPS no Android.
+          </div>
+
+          <div style="display: grid; gap: 8px;">
+            <button id="btnGpsIniciar" class="btn-green" onclick="iniciarGPS()">▶ Iniciar treino com GPS</button>
+            <button id="btnGpsParar" class="btn-primary hidden" onclick="pararESalvarGPS()">⏹ Finalizar e enviar treino</button>
+          </div>
+          <div id="gpsMsg"></div>
+        </div>
+
+        <!-- Registro Manual -->
+        <div class="card">
+          <h3>Registrar treino manual</h3>
+          <p class="small">Se preferir usar relógio esportivo, esteira ou outro app:</p>
+          <form id="formManual">
+            <div class="grid-2">
+              <div>
+                <label class="field-label" for="manKm">Distância (km)</label>
+                <input id="manKm" type="number" step="0.01" min="0.1" required placeholder="Ex: 3.5" />
+              </div>
+              <div>
+                <label class="field-label" for="manMin">Tempo (min)</label>
+                <input id="manMin" type="number" min="1" required placeholder="Ex: 28" />
+              </div>
+            </div>
+            <label class="field-label" for="manObs">Observação (opcional)</label>
+            <input id="manObs" type="text" placeholder="Ex: Caminhada na praça / esteira" />
+            <div id="manMsg"></div>
+            <button id="btnManual" type="submit" class="btn-ghost" style="margin-top: 12px;">Enviar registro manual</button>
+          </form>
+        </div>
+
+        <!-- Histórico -->
+        <div class="card">
+          <h3>Meus últimos treinos</h3>
+          <div id="atletaTreinos"><p class="small">Nenhum treino registrado ainda.</p></div>
+        </div>
       </div>
     </section>
 
-    <!-- ABA ADM (3 toques no logo) -->
-    <section id="tab-adm" class="tab-section">
+    <!-- ==================== ABA: RANKING ==================== -->
+    <section id="tab-ranking" class="tab-panel">
       <div class="card">
-        <h2>Painel ADM</h2>
-        <p>Acesso restrito ao administrador do desafio.</p>
-        <label for="admPin">PIN do Administrador</label>
-        <input id="admPin" type="password" inputmode="numeric" placeholder="Digite seu PIN" />
-        <button onclick="carregarResumoAdm()">Entrar no painel</button>
-        <div id="msgAdm" class="msg"></div>
-        <div id="admConteudo" style="margin-top: 14px;"></div>
-        <button class="secondary" onclick="mudarAba('inicio')">Voltar para o início</button>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <div>
+            <div class="eyebrow">Comunidade</div>
+            <h2 style="margin-bottom: 0;">Ranking geral</h2>
+          </div>
+          <button class="btn-ghost btn-sm" style="width: auto;" onclick="carregarRanking()">Atualizar</button>
+        </div>
+        <div id="rankingLista"><p class="small">Carregando ranking...</p></div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA OCULTA: PAINEL ADM (3 TOQUES NO LOGO) ==================== -->
+    <section id="tab-adm" class="tab-panel">
+      <div class="card" style="border-color: rgba(239, 68, 68, 0.45);">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <div class="eyebrow">Área restrita</div>
+            <h2>Painel ADM</h2>
+          </div>
+          <button class="btn-ghost btn-sm" style="width: auto;" onclick="irParaAba('inicio')">Fechar</button>
+        </div>
+
+        <div id="admLoginBox">
+          <form id="formAdmLogin">
+            <label class="field-label" for="admPin">PIN ADM</label>
+            <input id="admPin" type="password" inputmode="numeric" required placeholder="Digite seu PIN ADM" />
+            <div id="admLoginMsg"></div>
+            <button type="submit" class="btn-primary" style="margin-top: 12px;">Entrar no ADM</button>
+          </form>
+        </div>
+
+        <div id="admDashboardBox" class="hidden">
+          <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+            <button class="btn-ghost btn-sm" onclick="carregarAdmDashboard()">↻ Atualizar dados</button>
+            <button class="btn-ghost btn-sm" onclick="sairAdm()">Sair do ADM</button>
+          </div>
+          <div id="admResumo" class="stats-grid" style="margin-bottom: 14px;"></div>
+
+          <h3>Inscrições pendentes</h3>
+          <div id="admInscricoes" style="margin-bottom: 16px;"></div>
+
+          <h3>Treinos pendentes</h3>
+          <div id="admAtividades"></div>
+        </div>
       </div>
     </section>
   </main>
 
+  <!-- NAVEGAÇÃO INFERIOR -->
   <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="inicio" onclick="mudarAba('inicio')">
-      <span class="ico">🏠</span><span>Início</span>
+    <button class="nav-btn active" data-tab="inicio" onclick="irParaAba('inicio')">
+      <span class="ico">🏁</span><span>Início</span>
     </button>
-    <button class="nav-btn" data-tab="inscricao" onclick="mudarAba('inscricao')">
+    <button class="nav-btn" data-tab="inscrever" onclick="irParaAba('inscrever')">
       <span class="ico">📝</span><span>Inscrever</span>
     </button>
-    <button class="nav-btn" data-tab="ranking" onclick="mudarAba('ranking')">
+    <button class="nav-btn" data-tab="area" onclick="irParaAba('area')">
+      <span class="ico">📍</span><span>Minha Área</span>
+    </button>
+    <button class="nav-btn" data-tab="ranking" onclick="irParaAba('ranking')">
       <span class="ico">🏆</span><span>Ranking</span>
     </button>
   </nav>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbzyyaXb6ViVbltF32exUcI_Ir21F3GJsZlHvZPAwddJYF6hbL79fm47io3PffGW_Kw/exec";
+    // =========================================================================
+    // CONFIGURAÇÃO PRINCIPAL
+    // =========================================================================
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzyyaXb6ViVbltF32exUcI_Ir21F3GJsZlHvZPAwddJYF6hbL79fm47io3PffGW_Kw/exec';
 
-    // 3 toques rápidos no logo abrem o Painel ADM
-    let tapCount = 0;
-    let tapTimer = null;
-    document.getElementById('brandTap').addEventListener('click', () => {
-      tapCount++;
-      clearTimeout(tapTimer);
-      if (tapCount >= 3) {
-        tapCount = 0;
-        mudarAba('adm');
-        return;
-      }
-      tapTimer = setTimeout(() => { tapCount = 0; }, 700);
-    });
+    // Quando quiser ativar o áudio curto do NotebookLM Studio no Cloudflare R2, cole a URL .mp3 aqui:
+    const AUDIO_BOAS_VINDAS_URL = '';
 
-    function mudarAba(nome) {
-      document.querySelectorAll('.tab-section').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
-      document.getElementById('tab-' + nome).classList.add('active');
+    // Número do WhatsApp da G.A.Fit-Academia (só dígitos com DDI 55 + DDD)
+    const WHATSAPP_SUPORTE = '5583999999999';
+
+    // =========================================================================
+    // ESTADO & AUXILIARES
+    // =========================================================================
+    let atletaToken = localStorage.getItem('gafit_token') || '';
+    let admToken = localStorage.getItem('gafit_adm_token') || '';
+    let gpsWatchId = null;
+    let gpsTimerId = null;
+    let gpsStartMs = 0;
+    let gpsDistKm = 0;
+    let gpsUltimoPonto = null;
+
+    async function apiPost(payload) {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return res.json();
+    }
+
+    function setMsg(elId, texto, tipo = 'ok') {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      if (!texto) { el.innerHTML = ''; return; }
+      el.innerHTML = `<div class="alert ${tipo}">${texto}</div>`;
+    }
+
+    function irParaAba(nome) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      const alvo = document.getElementById('tab-' + nome);
+      if (alvo) alvo.classList.add('active');
       const btn = document.querySelector(`.nav-btn[data-tab="${nome}"]`);
       if (btn) btn.classList.add('active');
-      if (nome === 'ranking') carregarRanking();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (nome === 'ranking') carregarRanking();
+      if (nome === 'area' && atletaToken) carregarMinhaArea();
+      if (nome === 'adm' && admToken) mostrarAdmLogado();
     }
 
-    function mostrarMsg(id, texto, tipo) {
-      const el = document.getElementById(id);
-      el.className = 'msg ' + tipo;
-      el.textContent = texto;
-    }
+    // 3 toques rápidos no logo -> abre Painel ADM oculto
+    let logoClicks = 0;
+    let logoTimer = null;
+    document.getElementById('logoTap').addEventListener('click', () => {
+      logoClicks++;
+      clearTimeout(logoTimer);
+      if (logoClicks >= 3) {
+        logoClicks = 0;
+        irParaAba('adm');
+        return;
+      }
+      logoTimer = setTimeout(() => { logoClicks = 0; }, 900);
+    });
 
-    async function carregarStatus() {
+    // =========================================================================
+    // DADOS PÚBLICOS & ÁUDIO
+    // =========================================================================
+    async function carregarPublico() {
+      if (AUDIO_BOAS_VINDAS_URL) {
+        document.getElementById('audioCard').classList.remove('hidden');
+        document.getElementById('audioBoasVindas').src = AUDIO_BOAS_VINDAS_URL;
+      }
+      document.getElementById('btnWhatsDuvida').href =
+        `https://wa.me/${WHATSAPP_SUPORTE}?text=${encodeURIComponent('Olá! Tenho uma dúvida sobre o G.A.Fit Desafio Virtual.')}`;
+
       try {
-        const res = await fetch(API_URL);
-        const data = await res.json();
+        const data = await apiPost({ action: 'publico' });
         if (!data.ok) return;
+        const aprovados = Number(data.aprovados || data.total_aprovados || 0);
+        const vagasTotal = Number(data.vagas_total || 50);
+        document.getElementById('statVagas').textContent = vagasTotal;
 
-        document.getElementById('loteBadge').textContent = data.edicao.lote_atual;
-        document.getElementById('edicaoNome').textContent = data.edicao.nome;
-        document.getElementById('vagasRestantes').textContent = data.edicao.vagas_restantes;
-
-        // Evita prova social negativa enquanto houver menos de 5 confirmados
-        const aprovados = Number(data.edicao.inscritos_aprovados || 0);
         if (aprovados >= 5) {
-          document.getElementById('cardDireitoValor').textContent = aprovados;
-          document.getElementById('cardDireitoLabel').textContent = 'Atletas confirmados';
+          document.getElementById('statSocial').textContent = aprovados;
+          document.getElementById('statSocialLabel').textContent = 'Inscritos ativos';
         } else {
-          document.getElementById('cardDireitoValor').textContent = '12/01';
-          document.getElementById('cardDireitoLabel').textContent = 'Largada oficial';
+          document.getElementById('statSocial').textContent = '12/01';
+          document.getElementById('statSocialLabel').textContent = 'Largada oficial';
         }
-
-        // Ritmos com foco na meta pequena por treino
-        const ritmosHtml = Object.keys(data.ritmos).map(chave => {
-          const r = data.ritmos[chave];
-          return `<div class="list-item">
-            <span>
-              <strong>${r.nome}</strong>
-              <br><small style="color:var(--muted)">${r.treinos} treinos • ${r.metaKm} km no mês</small>
-            </span>
-            <div class="price-col"><strong>${r.porTreino} km</strong><small>por treino</small></div>
-          </div>`;
-        }).join('');
-        document.getElementById('listaRitmos').innerHTML = ritmosHtml;
-
-        // Kits com ancoragem por dia e destaque para Medalha
-        const ordemKits = ['MEDALHA', 'DIGITAL'].filter(k => data.kits[k]);
-        const kitsHtml = ordemKits.map(chave => {
-          const k = data.kits[chave];
-          const preco = Number(k.preco);
-          const porDia = (preco / 30).toFixed(2).replace('.', ',');
-          const selo = chave === 'MEDALHA' ? '<span class="tag-popular">Mais escolhido</span>' : '';
-          const beneficio = chave === 'MEDALHA'
-            ? 'Medalha física + Certificado + Ranking'
-            : 'Certificado digital + Ranking';
-          return `<div class="list-item">
-            <span>
-              <strong>${k.nome}</strong>${selo}
-              <br><small style="color:var(--muted)">${beneficio}</small>
-            </span>
-            <div class="price-col">
-              <strong>R$ ${preco.toFixed(2).replace('.', ',')}</strong>
-              <small>R$ ${porDia}/dia</small>
-            </div>
-          </div>`;
-        }).join('');
-        document.getElementById('listaKits').innerHTML = kitsHtml;
       } catch (e) {
-        document.getElementById('loteBadge').textContent = 'Offline';
+        console.warn('Sem resposta pública no momento:', e);
       }
     }
 
-    async function carregarRanking() {
-      const box = document.getElementById('listaRanking');
-      box.innerHTML = '<p>Buscando ranking...</p>';
-      try {
-        const res = await fetch(API_URL + '?action=ranking');
-        const data = await res.json();
-        const lista = data.ranking || data.data || [];
-        if (!lista.length) {
-          box.innerHTML = '<p>Nenhum treino registrado ainda. Seja o primeiro!</p>';
-          return;
-        }
-        box.innerHTML = lista.map((item, idx) =>
-          `<div class="list-item"><span><strong>#${idx + 1}</strong> ${item.nome || 'Atleta'} <small style="color:var(--muted)">(${item.ritmo || ''})</small></span><strong>${item.km || 0} km</strong></div>`
-        ).join('');
-      } catch (e) {
-        box.innerHTML = '<p>Não foi possível carregar o ranking agora.</p>';
-      }
-    }
-
-    document.getElementById('formInscricao').addEventListener('submit', async (ev) => {
-      ev.preventDefault();
+    // =========================================================================
+    // INSCRIÇÃO (COM ACEITE_REGULAMENTO)
+    // =========================================================================
+    document.getElementById('formInscricao').addEventListener('submit', async (e) => {
+      e.preventDefault();
       const btn = document.getElementById('btnInscrever');
+      const aceite = document.getElementById('insAceite').checked;
+      if (!aceite) {
+        setMsg('insMsg', 'Aceite o regulamento e o termo de saúde para continuar.', 'err');
+        return;
+      }
+
       btn.disabled = true;
       btn.textContent = 'Enviando...';
-
-      const payload = {
-        action: 'inscrever',
-        nome: document.getElementById('nome').value.trim(),
-        whatsapp: document.getElementById('whatsapp').value.trim(),
-        cidade: document.getElementById('cidade').value.trim(),
-        ritmo: document.getElementById('ritmo').value,
-        kit: document.getElementById('kit').value,
-        senha: document.getElementById('senha').value.trim(),
-        codigo_dupla: document.getElementById('codigo_dupla').value.trim()
-      };
+      setMsg('insMsg', '');
 
       try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json();
-        if (data.ok) {
-          mostrarMsg('msgInscricao', data.mensagem || 'Pré-inscrição realizada com sucesso! Aguarde a confirmação via WhatsApp.', 'ok');
-          ev.target.reset();
-          carregarStatus();
-        } else {
-          mostrarMsg('msgInscricao', data.erro || data.mensagem || 'Erro ao enviar inscrição.', 'err');
+        const params = new URLSearchParams(window.location.search);
+        const payload = {
+          action: 'inscrever',
+          nome: document.getElementById('insNome').value.trim(),
+          whatsapp: document.getElementById('insWhats').value.trim(),
+          cidade: document.getElementById('insCidade').value.trim(),
+          ritmo: document.getElementById('insRitmo').value,
+          kit: document.getElementById('insKit').value,
+          senha: document.getElementById('insSenha').value,
+          aceite_regulamento: true,
+          modo_registro: document.getElementById('insModo').value,
+          codigo_dupla: document.getElementById('insDupla').value.trim(),
+          origem: params.get('ref') || 'direto'
+        };
+
+        const res = await apiPost(payload);
+        if (!res.ok) {
+          setMsg('insMsg', res.erro || 'Não foi possível concluir a inscrição.', 'err');
+          return;
         }
-      } catch (e) {
-        mostrarMsg('msgInscricao', 'Falha de conexão com o servidor. Tente novamente.', 'err');
+
+        if (res.token) {
+          atletaToken = res.token;
+          localStorage.setItem('gafit_token', atletaToken);
+        }
+
+        setMsg('insMsg', res.lista_espera
+          ? res.mensagem
+          : 'Inscrição realizada! Redirecionando para a sua Minha Área...', 'ok');
+
+        e.target.reset();
+        if (!res.lista_espera) {
+          setTimeout(() => irParaAba('area'), 1200);
+        }
+      } catch (err) {
+        setMsg('insMsg', 'Erro de conexão. Tente novamente.', 'err');
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Confirmar pré-inscrição';
+        btn.textContent = 'Confirmar inscrição';
       }
     });
 
-    async function carregarResumoAdm() {
-      const pin = document.getElementById('admPin').value.trim();
-      if (!pin) return mostrarMsg('msgAdm', 'Digite o PIN.', 'err');
+    // =========================================================================
+    // LOGIN & MINHA ÁREA
+    // =========================================================================
+    document.getElementById('formLoginAtleta').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btnLoginAtleta');
+      btn.disabled = true;
+      setMsg('logMsg', '');
       try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'adm_login', pin })
+        const res = await apiPost({
+          action: 'login',
+          whatsapp: document.getElementById('logWhats').value.trim(),
+          senha: document.getElementById('logSenha').value
         });
-        const data = await res.json();
-        if (!data.ok) {
-          return mostrarMsg('msgAdm', data.erro || 'PIN inválido ou ação não autorizada.', 'err');
+        if (!res.ok) {
+          setMsg('logMsg', res.erro || 'WhatsApp ou senha incorretos.', 'err');
+          return;
         }
-        mostrarMsg('msgAdm', 'Acesso ADM liberado!', 'ok');
-        document.getElementById('admConteudo').innerHTML =
-          `<div class="stat"><strong>${data.total_inscritos ?? '--'}</strong><span>Total de inscritos</span></div>`;
+        atletaToken = res.token;
+        localStorage.setItem('gafit_token', atletaToken);
+        carregarMinhaArea();
+      } catch (err) {
+        setMsg('logMsg', 'Erro de conexão ao fazer login.', 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    function sairAtleta() {
+      atletaToken = '';
+      localStorage.removeItem('gafit_token');
+      document.getElementById('areaLogada').classList.add('hidden');
+      document.getElementById('areaLoginCard').classList.remove('hidden');
+    }
+
+    async function carregarMinhaArea() {
+      if (!atletaToken) return;
+      document.getElementById('areaLoginCard').classList.add('hidden');
+      document.getElementById('areaLogada').classList.remove('hidden');
+
+      try {
+        const res = await apiPost({ action: 'minha_area', token: atletaToken });
+        if (!res.ok) {
+          sairAtleta();
+          return;
+        }
+        const p = res.participante || {};
+        const kmFeito = Number(res.total_km || p.km_total || 0);
+        const metaKm = Number(res.meta_km || (p.ritmo === '3K' ? 60 : p.ritmo === '10K' ? 160 : 100));
+        const pct = Math.min(100, Math.round((kmFeito / metaKm) * 100));
+
+        document.getElementById('atletaNome').textContent = p.nome || 'Atleta';
+        document.getElementById('atletaStatus').textContent = (p.estado || 'ativo').toUpperCase();
+        document.getElementById('atletaMetaInfo').textContent = `Ritmo ${p.ritmo || ''} · Kit ${p.kit || ''}`;
+        document.getElementById('atletaKmTexto').textContent = `${kmFeito.toFixed(1)} km / ${metaKm} km`;
+        document.getElementById('atletaPctTexto').textContent = `${pct}%`;
+        document.getElementById('atletaBar').style.width = `${pct}%`;
+
+        const pagBox = document.getElementById('atletaPagamentoBox');
+        if (String(p.estado || '').toLowerCase() === 'aguardando pagamento') {
+          pagBox.classList.remove('hidden');
+          pagBox.innerHTML = `<strong>Aguardando aprovação/Pix.</strong> Envie o comprovante para a G.A.Fit-Academia: <a href="https://wa.me/${WHATSAPP_SUPORTE}?text=${encodeURIComponent('Olá! Fiz minha inscrição (' + (p.nome || '') + ') no G.A.Fit Desafio Virtual e quero confirmar o Pix.')}" target="_blank" style="color: #fde68a; font-weight: 800;">Chamar no WhatsApp</a>`;
+        } else {
+          pagBox.classList.add('hidden');
+        }
+
+        const lista = document.getElementById('atletaTreinos');
+        const treinos = res.atividades || [];
+        if (!treinos.length) {
+          lista.innerHTML = '<p class="small">Nenhum treino registrado ainda.</p>';
+        } else {
+          lista.innerHTML = treinos.map(t => `
+            <div class="list-row">
+              <div>
+                <strong>${Number(t.distancia_km || t.km || 0).toFixed(2)} km</strong>
+                <div class="small">${t.tempo_min || 0} min · ${t.origem || t.tipo || 'treino'}</div>
+              </div>
+              <span class="small" style="font-weight:700;">${t.status || 'enviado'}</span>
+            </div>
+          `).join('');
+        }
       } catch (e) {
-        mostrarMsg('msgAdm', 'Erro ao validar o acesso ADM.', 'err');
+        console.warn('Erro ao carregar minha_area:', e);
       }
     }
 
-    carregarStatus();
+    // =========================================================================
+    // GPS AO VIVO (NATIVO DO NAVEGADOR / ANDROID)
+    // =========================================================================
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) ** 2 +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLon / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function formatarTempo(seg) {
+      const m = Math.floor(seg / 60);
+      const s = seg % 60;
+      return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    function iniciarGPS() {
+      if (!navigator.geolocation) {
+        setMsg('gpsMsg', 'Seu navegador não suporta GPS.', 'err');
+        return;
+      }
+      setMsg('gpsMsg', '');
+      gpsDistKm = 0;
+      gpsUltimoPonto = null;
+      gpsStartMs = Date.now();
+
+      document.getElementById('gpsKm').textContent = '0.00';
+      document.getElementById('gpsTempo').textContent = '00:00';
+      document.getElementById('gpsPace').textContent = '--:--';
+      document.getElementById('gpsEstadoTag').textContent = '● GRAVANDO';
+      document.getElementById('gpsEstadoTag').style.color = '#22C55E';
+      document.getElementById('btnGpsIniciar').classList.add('hidden');
+      document.getElementById('btnGpsParar').classList.remove('hidden');
+
+      gpsTimerId = setInterval(() => {
+        const seg = Math.floor((Date.now() - gpsStartMs) / 1000);
+        document.getElementById('gpsTempo').textContent = formatarTempo(seg);
+        if (gpsDistKm > 0.05) {
+          const paceMin = (seg / 60) / gpsDistKm;
+          const pm = Math.floor(paceMin);
+          const ps = Math.round((paceMin - pm) * 60);
+          document.getElementById('gpsPace').textContent = `${pm}:${String(ps).padStart(2, '0')}`;
+        }
+      }, 1000);
+
+      gpsWatchId = navigator.geolocation.watchPosition(
+        (pos) => {
+          const { latitude, longitude, accuracy } = pos.coords;
+          if (accuracy && accuracy > 60) return; // ignora leitura ruim
+          if (gpsUltimoPonto) {
+            const delta = haversineKm(gpsUltimoPonto.lat, gpsUltimoPonto.lon, latitude, longitude);
+            if (delta >= 0.005 && delta < 0.5) {
+              gpsDistKm += delta;
+              document.getElementById('gpsKm').textContent = gpsDistKm.toFixed(2);
+            }
+          }
+          gpsUltimoPonto = { lat: latitude, lon: longitude };
+        },
+        (err) => {
+          setMsg('gpsMsg', 'Ative a localização/GPS do celular para gravar o treino.', 'warn');
+        },
+        { enableHighAccuracy: true, maximumAge: 3000, timeout: 15000 }
+      );
+    }
+
+    async function pararESalvarGPS() {
+      if (gpsWatchId !== null) navigator.geolocation.clearWatch(gpsWatchId);
+      if (gpsTimerId !== null) clearInterval(gpsTimerId);
+      gpsWatchId = null; gpsTimerId = null;
+
+      const tempoMin = Math.max(1, Math.round((Date.now() - gpsStartMs) / 60000));
+      const kmFinal = Number(gpsDistKm.toFixed(2));
+
+      document.getElementById('gpsEstadoTag').textContent = 'Parado';
+      document.getElementById('gpsEstadoTag').style.color = '#A1A1AA';
+      document.getElementById('btnGpsParar').classList.add('hidden');
+      document.getElementById('btnGpsIniciar').classList.remove('hidden');
+
+      if (kmFinal < 0.05) {
+        setMsg('gpsMsg', `Distância muito curta (${kmFinal} km). Para teste parado, use o Registro Manual abaixo.`, 'warn');
+        return;
+      }
+
+      try {
+        const res = await apiPost({
+          action: 'registrar_atividade',
+          token: atletaToken,
+          tipo: 'GPS',
+          distancia_km: kmFinal,
+          tempo_min: tempoMin,
+          observacao: 'Registrado via GPS ao vivo'
+        });
+        if (!res.ok) {
+          setMsg('gpsMsg', res.erro || 'Erro ao salvar treino GPS.', 'err');
+          return;
+        }
+        setMsg('gpsMsg', `Treino GPS enviado! ${kmFinal} km em ${tempoMin} min.`, 'ok');
+        carregarMinhaArea();
+      } catch (e) {
+        setMsg('gpsMsg', 'Falha de conexão ao enviar treino.', 'err');
+      }
+    }
+
+    // =========================================================================
+    // REGISTRO MANUAL
+    // =========================================================================
+    document.getElementById('formManual').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btnManual');
+      btn.disabled = true;
+      setMsg('manMsg', '');
+      try {
+        const res = await apiPost({
+          action: 'registrar_atividade',
+          token: atletaToken,
+          tipo: 'MANUAL',
+          distancia_km: Number(document.getElementById('manKm').value),
+          tempo_min: Number(document.getElementById('manMin').value),
+          observacao: document.getElementById('manObs').value.trim()
+        });
+        if (!res.ok) {
+          setMsg('manMsg', res.erro || 'Não foi possível enviar o treino.', 'err');
+          return;
+        }
+        setMsg('manMsg', 'Treino manual enviado para validação!', 'ok');
+        e.target.reset();
+        carregarMinhaArea();
+      } catch (err) {
+        setMsg('manMsg', 'Erro de conexão.', 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // =========================================================================
+    // RANKING
+    // =========================================================================
+    async function carregarRanking() {
+      const box = document.getElementById('rankingLista');
+      box.innerHTML = '<p class="small">Atualizando ranking...</p>';
+      try {
+        const res = await apiPost({ action: 'ranking' });
+        const lista = res.ranking || [];
+        if (!lista.length) {
+          box.innerHTML = '<p class="small">O ranking será preenchido assim que os primeiros treinos forem aprovados.</p>';
+          return;
+        }
+        box.innerHTML = lista.map((item, i) => {
+          const cls = i === 0 ? 'pos-1' : i === 1 ? 'pos-2' : i === 2 ? 'pos-3' : '';
+          return `
+            <div class="list-row">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <div class="pos-badge ${cls}">${i + 1}</div>
+                <div>
+                  <strong>${item.nome || 'Atleta'}</strong>
+                  <div class="small">${item.cidade || ''} · ${item.ritmo || ''}</div>
+                </div>
+              </div>
+              <strong style="color: var(--green);">${Number(item.total_km || item.km || 0).toFixed(1)} km</strong>
+            </div>
+          `;
+        }).join('');
+      } catch (e) {
+        box.innerHTML = '<p class="small">Não foi possível carregar o ranking agora.</p>';
+      }
+    }
+
+    // =========================================================================
+    // PAINEL ADM
+    // =========================================================================
+    document.getElementById('formAdmLogin').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      setMsg('admLoginMsg', '');
+      try {
+        const res = await apiPost({
+          action: 'adm_login',
+          pin: document.getElementById('admPin').value.trim()
+        });
+        if (!res.ok) {
+          setMsg('admLoginMsg', res.erro || 'PIN inválido.', 'err');
+          return;
+        }
+        admToken = res.token;
+        localStorage.setItem('gafit_adm_token', admToken);
+        mostrarAdmLogado();
+      } catch (err) {
+        setMsg('admLoginMsg', 'Erro de conexão.', 'err');
+      }
+    });
+
+    function mostrarAdmLogado() {
+      document.getElementById('admLoginBox').classList.add('hidden');
+      document.getElementById('admDashboardBox').classList.remove('hidden');
+      carregarAdmDashboard();
+    }
+
+    function sairAdm() {
+      admToken = '';
+      localStorage.removeItem('gafit_adm_token');
+      document.getElementById('admDashboardBox').classList.add('hidden');
+      document.getElementById('admLoginBox').classList.remove('hidden');
+    }
+
+    async function carregarAdmDashboard() {
+      try {
+        const res = await apiPost({ action: 'adm_dashboard', token: admToken });
+        if (!res.ok) { sairAdm(); return; }
+
+        const ins = res.inscricoes_pendentes || res.participantes || [];
+        const ativ = res.atividades_pendentes || res.atividades || [];
+        const resumo = res.resumo || {};
+
+        document.getElementById('admResumo').innerHTML = `
+          <div class="stat"><strong>${resumo.aprovados ?? 0}</strong><span>Aprovados</span></div>
+          <div class="stat"><strong>${ins.length}</strong><span>Inscr. pend.</span></div>
+          <div class="stat"><strong>${ativ.length}</strong><span>Treinos pend.</span></div>
+        `;
+
+        document.getElementById('admInscricoes').innerHTML = ins.length
+          ? ins.map(p => `
+              <div class="list-row" style="flex-direction: column; align-items: stretch;">
+                <div><strong>${p.nome}</strong> <span class="small">(${p.ritmo || ''} · ${p.kit || ''})</span></div>
+                <div class="small">${p.whatsapp || ''} · ${p.cidade || ''}</div>
+                <div class="grid-2" style="margin-top:8px;">
+                  <button class="btn-green btn-sm" onclick="avaliarInscricao('${p.id}', 'aprovar')">Aprovar</button>
+                  <button class="btn-ghost btn-sm" onclick="avaliarInscricao('${p.id}', 'recusar')">Recusar</button>
+                </div>
+              </div>
+            `).join('')
+          : '<p class="small">Nenhuma inscrição pendente.</p>';
+
+        document.getElementById('admAtividades').innerHTML = ativ.length
+          ? ativ.map(a => `
+              <div class="list-row" style="flex-direction: column; align-items: stretch;">
+                <div><strong>${a.nome || a.participante_id}</strong> — ${a.distancia_km || a.km} km (${a.tempo_min || 0} min)</div>
+                <div class="grid-2" style="margin-top:8px;">
+                  <button class="btn-green btn-sm" onclick="avaliarAtividade('${a.id}', 'aprovar')">Aprovar</button>
+                  <button class="btn-ghost btn-sm" onclick="avaliarAtividade('${a.id}', 'recusar')">Recusar</button>
+                </div>
+              </div>
+            `).join('')
+          : '<p class="small">Nenhum treino pendente.</p>';
+      } catch (e) {
+        console.warn('Erro ADM dashboard:', e);
+      }
+    }
+
+    async function avaliarInscricao(id, decisao) {
+      await apiPost({ action: 'adm_avaliar_inscricao', token: admToken, id, decisao });
+      carregarAdmDashboard();
+    }
+
+    async function avaliarAtividade(id, decisao) {
+      await apiPost({ action: 'adm_avaliar_atividade', token: admToken, id, decisao });
+      carregarAdmDashboard();
+    }
+
+    // Inicialização
+    carregarPublico();
   </script>
 </body>
 </html>
