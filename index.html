@@ -15,7 +15,6 @@
       --accent: #EF4444;
       --accent-dark: #DC2626;
       --ok: #22C55E;
-      --warn: #F59E0B;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -38,7 +37,13 @@
       backdrop-filter: blur(8px);
       z-index: 20;
     }
-    .brand { font-weight: 800; font-size: 1.05rem; letter-spacing: 0.3px; }
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.3px;
+      user-select: none;
+      cursor: pointer;
+    }
     .brand span { color: var(--accent); }
     .badge {
       font-size: 0.72rem;
@@ -127,15 +132,29 @@
       color: #FCA5A5;
       margin-bottom: 8px;
     }
+    .tag-popular {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(239,68,68,0.2);
+      color: #FCA5A5;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
     .list-item {
-      padding: 10px 0;
+      padding: 12px 0;
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       font-size: 0.9rem;
     }
     .list-item:last-child { border-bottom: none; }
+    .price-col { text-align: right; white-space: nowrap; }
+    .price-col small { display: block; color: var(--muted); font-size: 0.72rem; }
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -144,7 +163,7 @@
       background: #0F0F12;
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       z-index: 30;
     }
     .nav-btn {
@@ -154,7 +173,7 @@
       min-height: 60px;
       margin: 0;
       border-radius: 0;
-      font-size: 0.72rem;
+      font-size: 0.76rem;
       font-weight: 600;
       display: flex;
       flex-direction: column;
@@ -185,8 +204,8 @@
             <span>Vagas restantes</span>
           </div>
           <div class="stat">
-            <strong id="inscritosAprovados">--</strong>
-            <span>Atletas confirmados</span>
+            <strong id="cardDireitoValor">12/01</strong>
+            <span id="cardDireitoLabel">Largada oficial</span>
           </div>
         </div>
         <button onclick="mudarAba('inscricao')">Quero me inscrever</button>
@@ -220,15 +239,15 @@
 
           <label for="ritmo">Escolha seu ritmo</label>
           <select id="ritmo" required>
-            <option value="3K">3K - Começando (60 km no mês)</option>
-            <option value="5K">5K - Evoluindo (100 km no mês)</option>
-            <option value="10K">10K - Forte (160 km no mês)</option>
+            <option value="3K">3K - Começando (3 km por treino)</option>
+            <option value="5K">5K - Evoluindo (5 km por treino)</option>
+            <option value="10K">10K - Forte (10 km por treino)</option>
           </select>
 
           <label for="kit">Escolha seu kit</label>
           <select id="kit" required>
-            <option value="DIGITAL">Kit Digital - R$ 29,90</option>
             <option value="MEDALHA">Kit Medalha (retirada em Ingá/PB) - R$ 49,90</option>
+            <option value="DIGITAL">Kit Digital - R$ 29,90</option>
           </select>
 
           <label for="senha">Crie uma senha numérica (para acessar seus treinos)</label>
@@ -253,7 +272,7 @@
       </div>
     </section>
 
-    <!-- ABA ADM -->
+    <!-- ABA ADM (3 toques no logo) -->
     <section id="tab-adm" class="tab-section">
       <div class="card">
         <h2>Painel ADM</h2>
@@ -263,6 +282,7 @@
         <button onclick="carregarResumoAdm()">Entrar no painel</button>
         <div id="msgAdm" class="msg"></div>
         <div id="admConteudo" style="margin-top: 14px;"></div>
+        <button class="secondary" onclick="mudarAba('inicio')">Voltar para o início</button>
       </div>
     </section>
   </main>
@@ -277,19 +297,31 @@
     <button class="nav-btn" data-tab="ranking" onclick="mudarAba('ranking')">
       <span class="ico">🏆</span><span>Ranking</span>
     </button>
-    <button class="nav-btn" data-tab="adm" onclick="mudarAba('adm')">
-      <span class="ico">🔒</span><span>ADM</span>
-    </button>
   </nav>
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbzyyaXb6ViVbltF32exUcI_Ir21F3GJsZlHvZPAwddJYF6hbL79fm47io3PffGW_Kw/exec";
 
+    // 3 toques rápidos no logo abrem o Painel ADM
+    let tapCount = 0;
+    let tapTimer = null;
+    document.getElementById('brandTap').addEventListener('click', () => {
+      tapCount++;
+      clearTimeout(tapTimer);
+      if (tapCount >= 3) {
+        tapCount = 0;
+        mudarAba('adm');
+        return;
+      }
+      tapTimer = setTimeout(() => { tapCount = 0; }, 700);
+    });
+
     function mudarAba(nome) {
       document.querySelectorAll('.tab-section').forEach(el => el.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
       document.getElementById('tab-' + nome).classList.add('active');
-      document.querySelector(`.nav-btn[data-tab="${nome}"]`).classList.add('active');
+      const btn = document.querySelector(`.nav-btn[data-tab="${nome}"]`);
+      if (btn) btn.classList.add('active');
       if (nome === 'ranking') carregarRanking();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -309,17 +341,50 @@
         document.getElementById('loteBadge').textContent = data.edicao.lote_atual;
         document.getElementById('edicaoNome').textContent = data.edicao.nome;
         document.getElementById('vagasRestantes').textContent = data.edicao.vagas_restantes;
-        document.getElementById('inscritosAprovados').textContent = data.edicao.inscritos_aprovados;
 
+        // Evita prova social negativa enquanto houver menos de 5 confirmados
+        const aprovados = Number(data.edicao.inscritos_aprovados || 0);
+        if (aprovados >= 5) {
+          document.getElementById('cardDireitoValor').textContent = aprovados;
+          document.getElementById('cardDireitoLabel').textContent = 'Atletas confirmados';
+        } else {
+          document.getElementById('cardDireitoValor').textContent = '12/01';
+          document.getElementById('cardDireitoLabel').textContent = 'Largada oficial';
+        }
+
+        // Ritmos com foco na meta pequena por treino
         const ritmosHtml = Object.keys(data.ritmos).map(chave => {
           const r = data.ritmos[chave];
-          return `<div class="list-item"><span><strong>${r.nome}</strong><br><small style="color:var(--muted)">${r.treinos} treinos • ${r.porTreino} km/treino</small></span><strong>${r.metaKm} km</strong></div>`;
+          return `<div class="list-item">
+            <span>
+              <strong>${r.nome}</strong>
+              <br><small style="color:var(--muted)">${r.treinos} treinos • ${r.metaKm} km no mês</small>
+            </span>
+            <div class="price-col"><strong>${r.porTreino} km</strong><small>por treino</small></div>
+          </div>`;
         }).join('');
         document.getElementById('listaRitmos').innerHTML = ritmosHtml;
 
-        const kitsHtml = Object.keys(data.kits).map(chave => {
+        // Kits com ancoragem por dia e destaque para Medalha
+        const ordemKits = ['MEDALHA', 'DIGITAL'].filter(k => data.kits[k]);
+        const kitsHtml = ordemKits.map(chave => {
           const k = data.kits[chave];
-          return `<div class="list-item"><span>${k.nome}</span><strong>R$ ${Number(k.preco).toFixed(2).replace('.', ',')}</strong></div>`;
+          const preco = Number(k.preco);
+          const porDia = (preco / 30).toFixed(2).replace('.', ',');
+          const selo = chave === 'MEDALHA' ? '<span class="tag-popular">Mais escolhido</span>' : '';
+          const beneficio = chave === 'MEDALHA'
+            ? 'Medalha física + Certificado + Ranking'
+            : 'Certificado digital + Ranking';
+          return `<div class="list-item">
+            <span>
+              <strong>${k.nome}</strong>${selo}
+              <br><small style="color:var(--muted)">${beneficio}</small>
+            </span>
+            <div class="price-col">
+              <strong>R$ ${preco.toFixed(2).replace('.', ',')}</strong>
+              <small>R$ ${porDia}/dia</small>
+            </div>
+          </div>`;
         }).join('');
         document.getElementById('listaKits').innerHTML = kitsHtml;
       } catch (e) {
