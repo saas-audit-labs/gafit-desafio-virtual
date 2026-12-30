@@ -457,7 +457,7 @@
         const res = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'adm_resumo', pin })
+          body: JSON.stringify({ action: 'adm_login', pin })
         });
         const data = await res.json();
         if (!data.ok) {
