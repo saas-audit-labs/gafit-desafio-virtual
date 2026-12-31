@@ -1249,7 +1249,11 @@
     }
 
     async function avaliarInscricao(id, decisao) {
-  const decisaoMap = { aprovar: 'aprovada', recusar: 'recusada' };
+  const decisaoMap = {
+    aprovar: 'aprovada',
+    recusar: 'recusada',
+    aguardar: 'aguardando pagamento'
+  };
   const decisaoFinal = decisaoMap[decisao] || decisao;
 
   const res = await apiPost({
@@ -1267,7 +1271,10 @@
 }
 
 async function avaliarAtividade(id, decisao) {
-  const decisaoMap = { aprovar: 'aprovada', recusar: 'recusada' };
+  const decisaoMap = {
+    aprovar: 'aprovada',
+    recusar: 'recusada'
+  };
   const decisaoFinal = decisaoMap[decisao] || decisao;
 
   const res = await apiPost({
