@@ -580,17 +580,17 @@
 
           <!-- Campo de Cupom de Academia -->
           <label class="field-label" for="input-cupom" style="margin-top: 14px;">Tem cupom de academia? (opcional)</label>
-          <div style="display:flex; gap:8px; margin-bottom:12px;">
+          <div style="display:flex; gap:8px; margin-bottom:12px; align-items:stretch;">
             <input
               type="text"
               id="input-cupom"
               placeholder="Ex: GAFIT-100-01"
-              style="flex:1; min-height:48px; padding:0 12px; border-radius:10px; border:1px solid #27272A; background:#18181D; color:#FAFAFA; text-transform:uppercase; margin:0;"
+              style="flex:1; min-width:0; width:auto; min-height:48px; padding:0 12px; border-radius:10px; border:1px solid #27272A; background:#18181D; color:#FAFAFA; text-transform:uppercase; margin:0;"
             />
             <button
               type="button"
               onclick="aplicarCupomUI()"
-              style="min-height:48px; padding:0 18px; border-radius:10px; border:none; background:#22C55E; color:#09090B; font-weight:700; cursor:pointer;"
+              style="width:auto; flex-shrink:0; min-height:48px; padding:0 20px; border-radius:10px; border:none; background:#22C55E; color:#09090B; font-weight:700; cursor:pointer; white-space:nowrap;"
             >
               Aplicar
             </button>
