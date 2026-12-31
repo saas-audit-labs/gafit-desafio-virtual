@@ -1249,14 +1249,40 @@
     }
 
     async function avaliarInscricao(id, decisao) {
-      await apiPost({ action: 'adm_avaliar_inscricao', token: admToken, id, decisao });
-      carregarAdmDashboard();
-    }
+  const decisaoMap = { aprovar: 'aprovada', recusar: 'recusada' };
+  const decisaoFinal = decisaoMap[decisao] || decisao;
 
-    async function avaliarAtividade(id, decisao) {
-      await apiPost({ action: 'adm_avaliar_atividade', token: admToken, id, decisao });
-      carregarAdmDashboard();
-    }
+  const res = await apiPost({
+    action: 'adm_avaliar_inscricao',
+    token: admToken,
+    participante_id: id,
+    decisao: decisaoFinal
+  });
+
+  if (!res.ok) {
+    alert(res.erro || 'Não foi possível atualizar a inscrição.');
+    return;
+  }
+  carregarAdmDashboard();
+}
+
+async function avaliarAtividade(id, decisao) {
+  const decisaoMap = { aprovar: 'aprovada', recusar: 'recusada' };
+  const decisaoFinal = decisaoMap[decisao] || decisao;
+
+  const res = await apiPost({
+    action: 'adm_avaliar_atividade',
+    token: admToken,
+    atividade_id: id,
+    decisao: decisaoFinal
+  });
+
+  if (!res.ok) {
+    alert(res.erro || 'Não foi possível atualizar o treino.');
+    return;
+  }
+  carregarAdmDashboard();
+}
 
     // Inicialização
     carregarPublico();
