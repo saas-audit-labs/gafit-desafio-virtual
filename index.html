@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#09090B" />
   <!-- Configuração PWA Rota Ativa -->
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#09090B">
@@ -28,15 +27,6 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-<script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js')
-        .then(() => console.log('Rota Ativa PWA ativo'))
-        .catch((err) => console.warn('Erro ao registrar SW:', err));
-    });
-  }
-</script>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
@@ -588,6 +578,25 @@
           <label class="field-label" for="insSenha">Crie uma senha (mín. 4 caracteres)</label>
           <input id="insSenha" type="password" required minlength="4" placeholder="Para entrar na Minha Área" />
 
+          <!-- Campo de Cupom de Academia -->
+          <label class="field-label" for="input-cupom" style="margin-top: 14px;">Tem cupom de academia? (opcional)</label>
+          <div style="display:flex; gap:8px; margin-bottom:12px;">
+            <input
+              type="text"
+              id="input-cupom"
+              placeholder="Ex: GAFIT-100-01"
+              style="flex:1; min-height:48px; padding:0 12px; border-radius:10px; border:1px solid #27272A; background:#18181D; color:#FAFAFA; text-transform:uppercase; margin:0;"
+            />
+            <button
+              type="button"
+              onclick="aplicarCupomUI()"
+              style="min-height:48px; padding:0 18px; border-radius:10px; border:none; background:#22C55E; color:#09090B; font-weight:700; cursor:pointer;"
+            >
+              Aplicar
+            </button>
+          </div>
+          <div id="cupom-feedback" style="margin-top:-6px; margin-bottom:12px; font-size:0.85rem; color:#A1A1AA;"></div>
+
           <label class="checkbox-row">
             <input id="insAceite" type="checkbox" required />
             <span>Li e aceito o <strong>regulamento e o termo de saúde</strong>, confirmando que estou apto(a) para praticar caminhada ou corrida.</span>
@@ -872,6 +881,44 @@
     // =========================================================================
     // INSCRIÇÃO (COM ACEITE_REGULAMENTO)
     // =========================================================================
+    let cupomAtivo = null;
+
+    async function aplicarCupomUI() {
+      const input = document.getElementById('input-cupom');
+      const feedback = document.getElementById('cupom-feedback');
+      const codigo = (input.value || '').trim().toUpperCase();
+
+      if (!codigo) {
+        cupomAtivo = null;
+        feedback.style.color = '#A1A1AA';
+        feedback.textContent = 'Nenhum cupom informado.';
+        return;
+      }
+
+      feedback.style.color = '#A1A1AA';
+      feedback.textContent = 'Validando cupom...';
+
+      try {
+        const res = await apiPost({ action: 'validar_cupom', codigo });
+        if (!res.ok) {
+          cupomAtivo = null;
+          feedback.style.color = '#EF4444';
+          feedback.textContent = res.erro || 'Cupom inválido.';
+          return;
+        }
+
+        cupomAtivo = res;
+        feedback.style.color = '#22C55E';
+        feedback.textContent = `Cupom ${res.codigo} aplicado! Desconto de ${res.desconto_pct}%.`;
+      } catch (err) {
+        cupomAtivo = null;
+        feedback.style.color = '#EF4444';
+        feedback.textContent = 'Erro ao validar cupom. Tente novamente.';
+      }
+    }
+    
+    
+    
     document.getElementById('formInscricao').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = document.getElementById('btnInscrever');
@@ -898,6 +945,7 @@
           aceite_regulamento: true,
           modo_registro: document.getElementById('insModo').value,
           codigo_dupla: document.getElementById('insDupla').value.trim(),
+          cupom: cupomAtivo ? cupomAtivo.codigo : (document.getElementById('input-cupom').value || '').trim().toUpperCase(),
           origem: params.get('ref') || 'direto'
         };
 
@@ -917,6 +965,8 @@
           : 'Inscrição realizada! Redirecionando para a sua Minha Área...', 'ok');
 
         e.target.reset();
+        cupomAtivo = null;
+        document.getElementById('cupom-feedback').textContent = '';
         if (!res.lista_espera) {
           setTimeout(() => irParaAba('area'), 1200);
         }
@@ -1311,5 +1361,15 @@ async function avaliarAtividade(id, decisao) {
     // Inicialização
     carregarPublico();
   </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(() => console.log('Rota Ativa PWA ativo'))
+          .catch((err) => console.warn('Erro ao registrar SW:', err));
+      });
+    }
+  </script>
+</body>
 </body>
 </html>
