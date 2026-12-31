@@ -391,8 +391,8 @@
 
   <!-- TOPO -->
   <header>
-    <div class="brand" id="logoTap" title="G.A.Fit Desafio Virtual">
-      <div class="brand-badge">GA</div>
+    <div class="brand" id="logoTap" title="Rota Ativa">
+      <div class="brand-badge">RA</div>
       <div class="brand-text">
         <strong>G.A.Fit Desafio Virtual</strong>
         <span>30 dias em movimento · Ingá/PB</span>
@@ -407,7 +407,7 @@
       <div class="card hero">
         <div class="eyebrow">Edição Teste · 12/01 a 10/02/2027</div>
         <h1>Seu próximo km começa aqui.</h1>
-        <p class="muted">Caminhe ou corra onde quiser, registre pelo GPS ao vivo direto no celular e acompanhe sua evolução com a comunidade da G.A.Fit-Academia.</p>
+        <p class="muted">Caminhe ou corra onde quiser, registre pelo GPS ao vivo direto no celular e acompanhe sua evolução com a sua comunidade e academias parceiras.</p>
 
         <!-- Trajeto / Jornada em SVG leve -->
         <div class="route-box">
@@ -475,7 +475,7 @@
             <div class="step-num">3</div>
             <div>
               <h3>Suba no Ranking e conquiste</h3>
-              <p class="small">Validação simples pela G.A.Fit-Academia em Ingá/PB.</p>
+              <p class="small">Validação simples pelo app, com ranking individual e por academia.</p>
             </div>
           </div>
         </div>
@@ -857,7 +857,7 @@
         document.getElementById('audioBoasVindas').src = AUDIO_BOAS_VINDAS_URL;
       }
       document.getElementById('btnWhatsDuvida').href =
-        `https://wa.me/${WHATSAPP_SUPORTE}?text=${encodeURIComponent('Olá! Tenho uma dúvida sobre o G.A.Fit Desafio Virtual.')}`;
+        `https://wa.me/${WHATSAPP_SUPORTE}?text=${encodeURIComponent('Olá! Tenho uma dúvida sobre o sobre o Rota Ativa.')}`;
 
       try {
         const data = await apiPost({ action: 'publico' });
@@ -1039,7 +1039,7 @@
         const pagBox = document.getElementById('atletaPagamentoBox');
         if (String(p.estado || '').toLowerCase() === 'aguardando pagamento') {
           pagBox.classList.remove('hidden');
-          pagBox.innerHTML = `<strong>Aguardando aprovação/Pix.</strong> Envie o comprovante para a G.A.Fit-Academia: <a href="https://wa.me/${WHATSAPP_SUPORTE}?text=${encodeURIComponent('Olá! Fiz minha inscrição (' + (p.nome || '') + ') no G.A.Fit Desafio Virtual e quero confirmar o Pix.')}" target="_blank" style="color: #fde68a; font-weight: 800;">Chamar no WhatsApp</a>`;
+          pagBox.innerHTML = `<strong>Aguardando aprovação/Pix.</strong> Envie o comprovante para a para a organização: <a href="https://wa.me/${WHATSAPP_SUPORTE}?text=${encodeURIComponent('Olá! Fiz minha inscrição (' + (p.nome || '') + ') no Rota Ativa e quero confirmar o Pix.')}" target="_blank" style="color: #fde68a; font-weight: 800;">Chamar no WhatsApp</a>`;
         } else {
           pagBox.classList.add('hidden');
         }
