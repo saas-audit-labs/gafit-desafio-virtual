@@ -1209,9 +1209,10 @@
         const res = await apiPost({ action: 'adm_dashboard', token: admToken });
         if (!res.ok) { sairAdm(); return; }
 
-        const ins = res.inscricoes_pendentes || res.participantes || [];
-        const ativ = res.atividades_pendentes || res.atividades || [];
-        const resumo = res.resumo || {};
+        const porEstado = (res.totais && res.totais.por_estado) ? res.totais.por_estado : {};
+      const ins = (res.participantes || []).filter(p => p.estado === 'aguardando pagamento');
+      const ativ = (res.atividades || []).filter(a => a.estado === 'aguardando conferencia');
+      const resumo = { aprovados: porEstado.aprovada || 0 };
 
         document.getElementById('admResumo').innerHTML = `
           <div class="stat"><strong>${resumo.aprovados ?? 0}</strong><span>Aprovados</span></div>
