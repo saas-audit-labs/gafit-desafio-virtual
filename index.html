@@ -468,6 +468,39 @@
     }
 
     .hidden { display: none !important; }
+
+    /* Microajustes de UX/Neuromarketing */
+    .btn-sair-discreto {
+      width: auto;
+      min-height: 36px;
+      padding: 0 12px;
+      background: transparent;
+      border: 1px solid #3F3F46;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 10px;
+    }
+    .cal-day.largada {
+      border-color: var(--amber);
+      color: #fde68a;
+    }
+    .btn-whats-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      color: #fde68a;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      width: 100%;
+    }
   </style>
 </head>
 <body>
@@ -706,11 +739,11 @@
         <div class="card">
           <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;">
             <div>
-              <div class="eyebrow" id="atletaStatus" style="color: var(--green);">ATIVO</div>
+              <div class="eyebrow" id="atletaStatus" style="color: var(--amber);">ATIVO</div>
               <h2 id="atletaNome" style="margin-bottom: 2px;">Atleta</h2>
               <div class="small" id="atletaMetaInfo">Ritmo · Kit</div>
             </div>
-            <button class="btn-ghost btn-sm" style="width: auto;" onclick="sairAtleta()">Sair</button>
+            <button class="btn-sair-discreto" onclick="sairAtleta()">Sair</button>
           </div>
 
           <div class="triple-prog">
@@ -843,7 +876,7 @@
         <!-- Gráfico semáforo últimos treinos -->
         <div class="card">
           <h3>Evolução recente (km)</h3>
-          <div id="barsChart" class="bars-wrap"><span class="small">Seus treinos aprovados aparecerão aqui.</span></div>
+          <div id="barsChart" class="bars-wrap"><span class="small" style="margin:auto; text-align:center;">Seu 1º treino desbloqueia o gráfico de barras semáforo.</span></div>
         </div>
 
         <!-- Selos de micro-vitória -->
@@ -864,7 +897,7 @@
           <p class="small" style="margin-bottom: 10px;">Gere sua imagem em fundo escuro com a logo oficial para postar sem expor batimentos cardíacos.</p>
           <div class="grid-2">
             <button type="button" class="btn-ghost btn-sm" onclick="gerarCardSocial('1:1')">Gerar 1:1 (Feed)</button>
-            <button type="button" class="btn-primary btn-sm" onclick="gerarCardSocial('9:16')">Gerar 9:16 (Stories)</button>
+            <button type="button" class="btn-green btn-sm" onclick="gerarCardSocial('9:16')">Gerar 9:16 (Stories)</button>
           </div>
           <div id="cardPreviewBox" class="hidden" style="margin-top: 12px; text-align: center;">
             <canvas id="socialCanvas" style="max-width: 100%; border-radius: 12px; border: 1px solid var(--border);"></canvas>
@@ -1252,8 +1285,9 @@
         const iso = d.toISOString().slice(0, 10);
         const dd = String(d.getDate()).padStart(2, '0');
         const mm = String(d.getMonth() + 1).padStart(2, '0');
-        const cls = set.has(iso) ? 'done' : (iso === hoje ? 'today' : '');
-        html += `<div class="cal-day ${cls}">${dd}<span>/${mm}</span></div>`;
+        const isLargada = i === 0 && !set.has(iso);
+        const cls = set.has(iso) ? 'done' : (isLargada ? 'largada' : (iso === hoje ? 'today' : ''));
+        html += `<div class="cal-day ${cls}">${dd}<span>${isLargada ? 'INÍCIO' : '/' + mm}</span></div>`;
       }
       grid.innerHTML = html;
     }
@@ -1262,7 +1296,7 @@
       const box = document.getElementById('barsChart');
       const aprovadas = (atividades || []).filter(a => a.estado === 'aprovada').slice(0, 7).reverse();
       if (!aprovadas.length) {
-        box.innerHTML = '<span class="small" style="margin:auto;">Seus treinos aprovados aparecerão aqui.</span>';
+        box.innerHTML = '<span class="small" style="margin:auto; text-align:center;">Seu 1º treino desbloqueia o gráfico de barras semáforo.</span>';
         return;
       }
       const maxKm = Math.max(...aprovadas.map(a => Number(a.distancia_km || 0)), 1);
@@ -1300,6 +1334,9 @@
 
         document.getElementById('atletaNome').textContent = p.nome || 'Atleta';
         document.getElementById('atletaStatus').textContent = (p.estado || 'ativo').toUpperCase();
+        const statusEl = document.getElementById('atletaStatus');
+        const stLower = String(p.estado || '').toLowerCase();
+        statusEl.style.color = stLower === 'aprovada' ? 'var(--green)' : (stLower === 'recusada' ? 'var(--red)' : 'var(--amber)');
         document.getElementById('atletaMetaInfo').textContent = `Ritmo ${p.ritmo || ''} · Kit ${p.kit || ''}`;
 
         document.getElementById('progDiasTxt').textContent = `${diasAtivos} / 30`;
@@ -1327,7 +1364,7 @@
         const pagBox = document.getElementById('atletaPagamentoBox');
         if (String(p.estado || '').toLowerCase() === 'aguardando pagamento') {
           pagBox.classList.remove('hidden');
-          pagBox.innerHTML = `<strong>Aguardando aprovação/Pix.</strong> Envie o comprovante para a organização: <a href="https://wa.me/${WHATSAPP_SUPORTE}?text=${encodeURIComponent('Olá! Fiz minha inscrição (' + (p.nome || '') + ') no Desafio Rota Ativa e quero confirmar o Pix.')}" target="_blank" style="color: #fde68a; font-weight: 800;">Chamar no WhatsApp</a>`;
+          pagBox.innerHTML = `<strong>Aguardando aprovação/Pix.</strong> Envie o comprovante para liberar seu acesso:<br><a class="btn-whats-box" href="https://wa.me/${WHATSAPP_SUPORTE}?text=${encodeURIComponent('Olá! Fiz minha inscrição (' + (p.nome || '') + ') no Desafio Rota Ativa e quero confirmar o Pix.')}" target="_blank">📲 Chamar no WhatsApp</a>`;
         } else {
           pagBox.classList.add('hidden');
         }
