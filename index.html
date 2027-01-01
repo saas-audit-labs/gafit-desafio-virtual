@@ -501,6 +501,30 @@
       text-decoration: none;
       width: 100%;
     }
+
+    /* Modo Vitrine (Cadeado Leve) */
+    .card-locked {
+      border-color: rgba(245, 158, 11, 0.35) !important;
+    }
+    .lock-banner {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fde68a;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .card-locked .locked-body {
+      opacity: 0.42;
+      pointer-events: none;
+      user-select: none;
+      filter: grayscale(0.25);
+    }
   </style>
 </head>
 <body>
@@ -774,82 +798,85 @@
         </div>
 
         <!-- REGISTRO DE TREINO (3 modos: Arquivo, Manual, GPS) -->
-        <div class="card" style="border-color: rgba(34, 197, 94, 0.35);">
-          <div class="eyebrow" style="color: var(--green);">Registrar movimento</div>
-          <h2>Enviar treino</h2>
+        <div id="card-enviar-treino" class="card" style="border-color: rgba(34, 197, 94, 0.35);">
+          <div id="lock-enviar-treino" class="lock-banner hidden">🔒 Liberação imediata após confirmação do Pix.</div>
+          <div class="locked-body">
+            <div class="eyebrow" style="color: var(--green);">Registrar movimento</div>
+            <h2>Enviar treino</h2>
 
-          <div class="mode-pills">
-            <button type="button" class="mode-pill active" id="pill-arquivo" onclick="trocarModoRegistro('arquivo')">📁 Arquivo</button>
-            <button type="button" class="mode-pill" id="pill-manual" onclick="trocarModoRegistro('manual')">✍️ Manual</button>
-            <button type="button" class="mode-pill" id="pill-gps" onclick="trocarModoRegistro('gps')">📍 GPS</button>
-          </div>
-
-          <!-- MODO PRINCIPAL: Arquivo .gpx, .tcx, .csv -->
-          <div id="box-arquivo">
-            <div class="dropzone">
-              <div style="font-size: 26px; margin-bottom: 4px;">📄</div>
-              <strong style="font-size: 14px;">Importar arquivo oficial</strong>
-              <p class="small" style="margin: 4px 0 10px;">Strava, Garmin ou Samsung Health (<strong>.gpx, .tcx ou .csv</strong>). Lido 100% no seu celular, sem enviar arquivos.</p>
-              <input type="file" id="inputArquivoTreino" accept=".gpx,.tcx,.csv,.xml,text/csv,application/gpx+xml" />
+            <div class="mode-pills">
+              <button type="button" class="mode-pill active" id="pill-arquivo" onclick="trocarModoRegistro('arquivo')">📁 Arquivo</button>
+              <button type="button" class="mode-pill" id="pill-manual" onclick="trocarModoRegistro('manual')">✍️ Manual</button>
+              <button type="button" class="mode-pill" id="pill-gps" onclick="trocarModoRegistro('gps')">📍 GPS</button>
             </div>
-            <div id="arquivoMsg"></div>
-          </div>
 
-          <!-- PLANO B: Manual Assistido -->
-          <div id="box-manual" class="hidden">
-            <form id="formManual">
-              <div class="grid-2">
-                <div>
-                  <label class="field-label" for="manTipo">Modalidade</label>
-                  <select id="manTipo">
-                    <option value="caminhada">Caminhada</option>
-                    <option value="corrida">Corrida</option>
-                    <option value="bike">Bicicleta</option>
-                    <option value="funcional">Treino / Funcional</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="field-label" for="manData">Data</label>
-                  <input id="manData" type="date" required />
-                </div>
+            <!-- MODO PRINCIPAL: Arquivo .gpx, .tcx, .csv -->
+            <div id="box-arquivo">
+              <div class="dropzone">
+                <div style="font-size: 26px; margin-bottom: 4px;">📄</div>
+                <strong style="font-size: 14px;">Importar arquivo oficial</strong>
+                <p class="small" style="margin: 4px 0 10px;">Strava, Garmin ou Samsung Health (<strong>.gpx, .tcx ou .csv</strong>). Lido 100% no seu celular, sem enviar arquivos.</p>
+                <input type="file" id="inputArquivoTreino" accept=".gpx,.tcx,.csv,.xml,text/csv,application/gpx+xml" />
               </div>
-              <div class="grid-2">
-                <div>
-                  <label class="field-label" for="manDist">Distância (km)</label>
-                  <input id="manDist" type="number" step="0.01" min="0.1" max="60" required placeholder="Ex: 3.5" />
-                </div>
-                <div>
-                  <label class="field-label" for="manMin">Duração (min)</label>
-                  <input id="manMin" type="number" min="1" max="600" required placeholder="Ex: 32" />
-                </div>
-              </div>
-              <div class="grid-2">
-                <div>
-                  <label class="field-label" for="manKcal">Calorias (opcional)</label>
-                  <input id="manKcal" type="number" min="0" placeholder="Ex: 240" />
-                </div>
-                <div>
-                  <label class="field-label" for="manFc">FC média bpm (opcional)</label>
-                  <input id="manFc" type="number" min="0" max="230" placeholder="Ex: 138" />
-                </div>
-              </div>
-              <button type="submit" class="btn-green" style="margin-top: 12px;">Revisar e confirmar</button>
-            </form>
-          </div>
+              <div id="arquivoMsg"></div>
+            </div>
 
-          <!-- GPS AO VIVO -->
-          <div id="box-gps" class="hidden">
-            <div class="gps-metrics">
-              <div class="metric-box"><strong id="gpsKm">0.00</strong><span>km</span></div>
-              <div class="metric-box"><strong id="gpsTempo">00:00</strong><span>tempo</span></div>
-              <div class="metric-box"><strong id="gpsPace">--:--</strong><span>min/km</span></div>
+            <!-- PLANO B: Manual Assistido -->
+            <div id="box-manual" class="hidden">
+              <form id="formManual">
+                <div class="grid-2">
+                  <div>
+                    <label class="field-label" for="manTipo">Modalidade</label>
+                    <select id="manTipo">
+                      <option value="caminhada">Caminhada</option>
+                      <option value="corrida">Corrida</option>
+                      <option value="bike">Bicicleta</option>
+                      <option value="funcional">Treino / Funcional</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label" for="manData">Data</label>
+                    <input id="manData" type="date" required />
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div>
+                    <label class="field-label" for="manDist">Distância (km)</label>
+                    <input id="manDist" type="number" step="0.01" min="0.1" max="60" required placeholder="Ex: 3.5" />
+                  </div>
+                  <div>
+                    <label class="field-label" for="manMin">Duração (min)</label>
+                    <input id="manMin" type="number" min="1" max="600" required placeholder="Ex: 32" />
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div>
+                    <label class="field-label" for="manKcal">Calorias (opcional)</label>
+                    <input id="manKcal" type="number" min="0" placeholder="Ex: 240" />
+                  </div>
+                  <div>
+                    <label class="field-label" for="manFc">FC média bpm (opcional)</label>
+                    <input id="manFc" type="number" min="0" max="230" placeholder="Ex: 138" />
+                  </div>
+                </div>
+                <button type="submit" class="btn-green" style="margin-top: 12px;">Revisar e confirmar</button>
+              </form>
             </div>
-            <div class="small" style="margin-bottom: 10px;">Mantenha a tela acesa durante o treino para captar melhor o sinal GPS.</div>
-            <div style="display: grid; gap: 8px;">
-              <button id="btnGpsIniciar" class="btn-green" onclick="iniciarGPS()">▶ Iniciar treino com GPS</button>
-              <button id="btnGpsParar" class="btn-primary hidden" onclick="pararGPS()">⏹ Finalizar e revisar</button>
+
+            <!-- GPS AO VIVO -->
+            <div id="box-gps" class="hidden">
+              <div class="gps-metrics">
+                <div class="metric-box"><strong id="gpsKm">0.00</strong><span>km</span></div>
+                <div class="metric-box"><strong id="gpsTempo">00:00</strong><span>tempo</span></div>
+                <div class="metric-box"><strong id="gpsPace">--:--</strong><span>min/km</span></div>
+              </div>
+              <div class="small" style="margin-bottom: 10px;">Mantenha a tela acesa durante o treino para captar melhor o sinal GPS.</div>
+              <div style="display: grid; gap: 8px;">
+                <button id="btnGpsIniciar" class="btn-green" onclick="iniciarGPS()">▶ Iniciar treino com GPS</button>
+                <button id="btnGpsParar" class="btn-primary hidden" onclick="pararGPS()">⏹ Finalizar e revisar</button>
+              </div>
+              <div id="gpsMsg"></div>
             </div>
-            <div id="gpsMsg"></div>
           </div>
         </div>
 
@@ -891,17 +918,20 @@
         </div>
 
         <!-- Card Compartilhável (1:1 e 9:16) -->
-        <div class="card">
-          <div class="eyebrow" style="color: var(--green);">Stories &amp; Feed</div>
-          <h3>Card compartilhável</h3>
-          <p class="small" style="margin-bottom: 10px;">Gere sua imagem em fundo escuro com a logo oficial para postar sem expor batimentos cardíacos.</p>
-          <div class="grid-2">
-            <button type="button" class="btn-ghost btn-sm" onclick="gerarCardSocial('1:1')">Gerar 1:1 (Feed)</button>
-            <button type="button" class="btn-green btn-sm" onclick="gerarCardSocial('9:16')">Gerar 9:16 (Stories)</button>
-          </div>
-          <div id="cardPreviewBox" class="hidden" style="margin-top: 12px; text-align: center;">
-            <canvas id="socialCanvas" style="max-width: 100%; border-radius: 12px; border: 1px solid var(--border);"></canvas>
-            <button type="button" class="btn-green btn-sm" style="margin-top: 8px;" onclick="baixarCardSocial()">⬇ Baixar imagem PNG</button>
+        <div id="card-social" class="card">
+          <div id="lock-social" class="lock-banner hidden">🔒 Liberação imediata após confirmação do Pix.</div>
+          <div class="locked-body">
+            <div class="eyebrow" style="color: var(--green);">Stories &amp; Feed</div>
+            <h3>Card compartilhável</h3>
+            <p class="small" style="margin-bottom: 10px;">Gere sua imagem em fundo escuro com a logo oficial para postar sem expor batimentos cardíacos.</p>
+            <div class="grid-2">
+              <button type="button" class="btn-ghost btn-sm" onclick="gerarCardSocial('1:1')">Gerar 1:1 (Feed)</button>
+              <button type="button" class="btn-green btn-sm" onclick="gerarCardSocial('9:16')">Gerar 9:16 (Stories)</button>
+            </div>
+            <div id="cardPreviewBox" class="hidden" style="margin-top: 12px; text-align: center;">
+              <canvas id="socialCanvas" style="max-width: 100%; border-radius: 12px; border: 1px solid var(--border);"></canvas>
+              <button type="button" class="btn-green btn-sm" style="margin-top: 8px;" onclick="baixarCardSocial()">⬇ Baixar imagem PNG</button>
+            </div>
           </div>
         </div>
 
@@ -1051,6 +1081,7 @@
     const WHATSAPP_SUPORTE = '5583999999999';
 
     let atletaToken = localStorage.getItem('gafit_token') || '';
+    let atletaAprovado = false;
     let admToken = localStorage.getItem('gafit_adm_token') || '';
     let ultimoResumoAtleta = null;
     let deferredInstallPrompt = null;
@@ -1061,6 +1092,37 @@
     let gpsDistKm = 0;
     let gpsUltimoPonto = null;
     let pendingTreino = { fc_max: 0 };
+
+    // Aplica ou remove o Modo Vitrine (cadeado leve + disabled em todos os controles)
+    function aplicarEstadoBloqueio(aprovado, estadoLower) {
+      const msgLock = estadoLower === 'recusada'
+        ? '🔒 Inscrição não aprovada. Fale com a organização pelo WhatsApp.'
+        : '🔒 Liberação imediata após confirmação do Pix.';
+
+      const pares = [
+        { cardId: 'card-enviar-treino', bannerId: 'lock-enviar-treino' },
+        { cardId: 'card-social', bannerId: 'lock-social' }
+      ];
+
+      pares.forEach(({ cardId, bannerId }) => {
+        const card = document.getElementById(cardId);
+        const banner = document.getElementById(bannerId);
+        if (!card || !banner) return;
+
+        card.classList.toggle('card-locked', !aprovado);
+        banner.classList.toggle('hidden', aprovado);
+        if (!aprovado) banner.textContent = msgLock;
+
+        card.querySelectorAll('.locked-body button, .locked-body input, .locked-body select, .locked-body textarea').forEach(el => {
+          el.disabled = !aprovado;
+        });
+      });
+
+      if (!aprovado) {
+        const preview = document.getElementById('cardPreviewBox');
+        if (preview) preview.classList.add('hidden');
+      }
+    }
 
     // Captura beforeinstallprompt para botão discreto de instalação
     window.addEventListener('beforeinstallprompt', (e) => {
@@ -1117,6 +1179,7 @@
     }
 
     function trocarModoRegistro(modo) {
+      if (!atletaAprovado) return;
       ['arquivo', 'manual', 'gps'].forEach(m => {
         document.getElementById('pill-' + m).classList.toggle('active', m === modo);
         document.getElementById('box-' + m).classList.toggle('hidden', m !== modo);
@@ -1256,7 +1319,9 @@
 
     function sairAtleta() {
       atletaToken = '';
+      atletaAprovado = false;
       localStorage.removeItem('gafit_token');
+      aplicarEstadoBloqueio(false, '');
       document.getElementById('areaLogada').classList.add('hidden');
       document.getElementById('areaLoginCard').classList.remove('hidden');
     }
@@ -1332,12 +1397,16 @@
 
         ultimoResumoAtleta = { nome: p.nome || 'Atleta', diasAtivos, kmFeito, minTotais, metaKm, streak };
 
-        document.getElementById('atletaNome').textContent = p.nome || 'Atleta';
-        document.getElementById('atletaStatus').textContent = (p.estado || 'ativo').toUpperCase();
         const statusEl = document.getElementById('atletaStatus');
         const stLower = String(p.estado || '').toLowerCase();
-        statusEl.style.color = stLower === 'aprovada' ? 'var(--green)' : (stLower === 'recusada' ? 'var(--red)' : 'var(--amber)');
+        atletaAprovado = stLower === 'aprovada';
+
+        document.getElementById('atletaNome').textContent = p.nome || 'Atleta';
+        statusEl.textContent = (p.estado || 'ativo').toUpperCase();
+        statusEl.style.color = atletaAprovado ? 'var(--green)' : (stLower === 'recusada' ? 'var(--red)' : 'var(--amber)');
         document.getElementById('atletaMetaInfo').textContent = `Ritmo ${p.ritmo || ''} · Kit ${p.kit || ''}`;
+
+        aplicarEstadoBloqueio(atletaAprovado, stLower);
 
         document.getElementById('progDiasTxt').textContent = `${diasAtivos} / 30`;
         document.getElementById('progDiasBar').style.width = `${Math.min(100, (diasAtivos / 30) * 100)}%`;
@@ -1362,9 +1431,9 @@
         document.getElementById('b-completo').classList.toggle('unlocked', diasAtivos >= 30);
 
         const pagBox = document.getElementById('atletaPagamentoBox');
-        if (String(p.estado || '').toLowerCase() === 'aguardando pagamento') {
+        if (stLower === 'aguardando pagamento') {
           pagBox.classList.remove('hidden');
-          pagBox.innerHTML = `<strong>Aguardando aprovação/Pix.</strong> Envie o comprovante para liberar seu acesso:<br><a class="btn-whats-box" href="https://wa.me/${WHATSAPP_SUPORTE}?text=${encodeURIComponent('Olá! Fiz minha inscrição (' + (p.nome || '') + ') no Desafio Rota Ativa e quero confirmar o Pix.')}" target="_blank">📲 Chamar no WhatsApp</a>`;
+          pagBox.innerHTML = `<strong>Aguardando aprovação/Pix.</strong> Envie o comprovante para liberar seu acesso:<br><a class="btn-whats-box" href="https://wa.me/${WHATSAPP_SUPORTE}?text=${encodeURIComponent('Olá! Fiz minha inscrição (' + (p.nome || '') + ') no Desafio Rota Ativa e quero confirmar o Pix.')}" target="_blank" rel="noopener">📲 Chamar no WhatsApp</a>`;
         } else {
           pagBox.classList.add('hidden');
         }
@@ -1499,6 +1568,7 @@
     }
 
     document.getElementById('inputArquivoTreino').addEventListener('change', async (e) => {
+      if (!atletaAprovado) { e.target.value = ''; return; }
       const file = e.target.files[0];
       if (!file) return;
       setMsg('arquivoMsg', 'Lendo arquivo no seu celular...', 'warn');
@@ -1522,6 +1592,7 @@
     // ==================== MANUAL ASSISTIDO ====================
     document.getElementById('formManual').addEventListener('submit', (e) => {
       e.preventDefault();
+      if (!atletaAprovado) return;
       abrirModalConfirmacao({
         origem: 'MANUAL',
         tipo: document.getElementById('manTipo').value,
@@ -1541,6 +1612,7 @@
     }
 
     function iniciarGPS() {
+      if (!atletaAprovado) return;
       if (!navigator.geolocation) { setMsg('gpsMsg', 'Seu navegador não suporta GPS.', 'err'); return; }
       setMsg('gpsMsg', '');
       gpsDistKm = 0; gpsUltimoPonto = null; gpsStartMs = Date.now();
@@ -1583,6 +1655,7 @@
       gpsWatchId = null; gpsTimerId = null;
       document.getElementById('btnGpsParar').classList.add('hidden');
       document.getElementById('btnGpsIniciar').classList.remove('hidden');
+      if (!atletaAprovado) return;
       const agora = new Date();
       abrirModalConfirmacao({
         origem: 'GPS',
@@ -1599,6 +1672,7 @@
 
     // ==================== CONFIRMAÇÃO HUMANA ====================
     function abrirModalConfirmacao(d) {
+      if (!atletaAprovado) return;
       pendingTreino = { fc_max: Number(d.fc_max || 0) };
       document.getElementById('confOrigem').value = d.origem || 'MANUAL';
       document.getElementById('confTipo').value = d.tipo || 'caminhada';
@@ -1619,6 +1693,10 @@
     }
 
     async function confirmarEEnviarTreino() {
+      if (!atletaAprovado) {
+        setMsg('confMsg', 'Aguarde a aprovação da sua inscrição para enviar treinos.', 'warn');
+        return;
+      }
       const btn = document.getElementById('btnConfSalvar');
       const dist = Number(document.getElementById('confDist').value || 0);
       const min = Number(document.getElementById('confMin').value || 0);
@@ -1653,6 +1731,7 @@
 
     // ==================== CARD COMPARTILHÁVEL (CANVAS) ====================
     function gerarCardSocial(formato) {
+      if (!atletaAprovado) return;
       const r = ultimoResumoAtleta || { nome: 'Atleta', diasAtivos: 0, kmFeito: 0, minTotais: 0, streak: 0 };
       const canvas = document.getElementById('socialCanvas');
       const w = 1080;
@@ -1717,6 +1796,7 @@
     }
 
     function baixarCardSocial() {
+      if (!atletaAprovado) return;
       const canvas = document.getElementById('socialCanvas');
       const a = document.createElement('a');
       a.download = 'desafio-rota-ativa.png';
