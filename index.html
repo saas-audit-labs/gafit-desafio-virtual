@@ -120,6 +120,20 @@
       border: 1px solid rgba(239, 68, 68, 0.28);
     }
 
+    .mural-card {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .mural-ico { font-size: 18px; line-height: 1.2; }
+    .mural-card strong { display: block; font-size: 12px; color: #fde68a; text-transform: uppercase; letter-spacing: 0.04em; }
+    .mural-card p { font-size: 13px; color: #FAFAFA; margin-top: 2px; }
+
     .eyebrow {
       font-size: 11px;
       text-transform: uppercase;
@@ -134,6 +148,17 @@
     h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
     .muted { color: var(--muted); font-size: 13px; }
     .small { font-size: 12px; color: var(--muted); }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #D4D4D8;
+    }
 
     .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
     .stat {
@@ -184,7 +209,11 @@
       border-radius: 12px;
       padding: 12px 10px;
       position: relative;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.2s ease, background 0.2s ease;
     }
+    .choice-card:active { transform: scale(0.97); }
+    .choice-card:hover { border-color: #52525B; }
     .choice-card.featured { border-color: var(--red); background: rgba(239, 68, 68, 0.08); }
     .badge-top {
       position: absolute;
@@ -197,6 +226,12 @@
       padding: 2px 8px;
       border-radius: 999px;
       text-transform: uppercase;
+    }
+
+    .field-highlight {
+      border-color: var(--green) !important;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
     }
 
     /* Buttons */
@@ -255,6 +290,13 @@
     input[type="file"] { padding: 10px 12px; font-size: 13px; }
     input:focus, select:focus, textarea:focus { border-color: var(--red); }
 
+    .field-hint {
+      font-size: 11px;
+      color: #A1A1AA;
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+
     .checkbox-row {
       display: flex;
       gap: 10px;
@@ -273,6 +315,21 @@
       min-height: 22px;
       margin-top: 2px;
       accent-color: var(--red);
+      flex-shrink: 0;
+    }
+
+    .link-inline {
+      color: #F59E0B;
+      text-decoration: underline;
+      font-weight: 700;
+      cursor: pointer;
+      background: none;
+      border: none;
+      width: auto;
+      min-height: auto;
+      display: inline;
+      font-size: inherit;
+      padding: 0;
     }
 
     .alert {
@@ -286,6 +343,30 @@
     .alert.ok { border-color: rgba(34, 197, 94, 0.45); background: rgba(34, 197, 94, 0.1); color: #bbf7d0; }
     .alert.err { border-color: rgba(239, 68, 68, 0.45); background: rgba(239, 68, 68, 0.1); color: #fecaca; }
     .alert.warn { border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.1); color: #fde68a; }
+
+    /* Guide details */
+    details.mini-guide {
+      margin-top: 10px;
+      background: #0D0D11;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    details.mini-guide summary {
+      font-size: 12px;
+      font-weight: 700;
+      color: #E4E4E7;
+      cursor: pointer;
+      list-style: none;
+    }
+    details.mini-guide summary::-webkit-details-marker { display: none; }
+    details.mini-guide ul {
+      margin: 8px 0 2px 16px;
+      font-size: 12px;
+      color: var(--muted);
+      display: grid;
+      gap: 6px;
+    }
 
     /* GPS & Metrics */
     .gps-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
@@ -307,7 +388,6 @@
     .fill-red { background: var(--red); }
     .fill-amber { background: var(--amber); }
     .fill-green { background: var(--green); }
-    .fill-grad { background: linear-gradient(90deg, var(--red), var(--amber), var(--green)); }
 
     /* Calendar 30 days */
     .cal-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 10px; }
@@ -369,12 +449,27 @@
     .bar-fill { width: 100%; border-radius: 6px 6px 2px 2px; min-height: 4px; transition: height 0.35s ease; }
     .bar-lbl { font-size: 9px; color: var(--muted); margin-top: 4px; }
 
-    /* Confirm modal */
+    /* Silhouette Preview */
+    .route-preview-box {
+      margin: 10px 0 6px;
+      background: #09090B;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      text-align: center;
+    }
+    .route-preview-box canvas {
+      width: 100%;
+      height: 110px;
+      display: block;
+    }
+
+    /* Confirm modal & Rules modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 80;
-      background: rgba(0, 0, 0, 0.8);
+      background: rgba(0, 0, 0, 0.82);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -416,6 +511,23 @@
     .pos-1 { background: #F59E0B; color: #09090B; }
     .pos-2 { background: #D4D4D8; color: #09090B; }
     .pos-3 { background: #B45309; color: #fff; }
+
+    /* Ranking filter pills */
+    .filter-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+    .filter-pill {
+      min-height: 38px;
+      font-size: 12px;
+      font-weight: 800;
+      border-radius: 10px;
+      background: #18181D;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .filter-pill.active {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: var(--red);
+      color: #FAFAFA;
+    }
 
     /* Bottom Nav */
     nav.bottom-nav {
@@ -490,7 +602,6 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      margin-top: 8px;
       padding: 10px 14px;
       border-radius: 10px;
       background: rgba(245, 158, 11, 0.16);
@@ -500,7 +611,37 @@
       font-weight: 800;
       text-decoration: none;
       width: 100%;
+      min-height: 44px;
     }
+    .btn-pix-copy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.55);
+      color: #bbf7d0;
+      font-size: 13px;
+      font-weight: 800;
+      width: 100%;
+      min-height: 44px;
+    }
+
+    /* Pace pill in confirmation modal */
+    .pace-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0D0D11;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin: 8px 0 4px;
+      font-size: 13px;
+    }
+    .pace-banner strong { color: var(--green); font-size: 16px; }
 
     /* Modo Vitrine (Cadeado Leve) */
     .card-locked {
@@ -525,6 +666,32 @@
       user-select: none;
       filter: grayscale(0.25);
     }
+
+    .tag-diario {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(161, 161, 170, 0.16);
+      color: #D4D4D8;
+      margin-left: 4px;
+    }
+    .card-opt-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 8px 0;
+      font-size: 12px;
+      color: #E4E4E7;
+      cursor: pointer;
+    }
+    .card-opt-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      min-height: 18px;
+      accent-color: var(--green);
+    }
   </style>
 </head>
 <body>
@@ -545,7 +712,7 @@
     <!-- ==================== ABA: INÍCIO ==================== -->
     <section id="tab-inicio" class="tab-panel active">
       <div class="card hero">
-        <div class="eyebrow">Edição Teste · 12/01 a 10/02/2027</div>
+        <div class="eyebrow" id="heroPeriodo">Edição Teste · 12/01 a 10/02/2027</div>
         <h1>Seu próximo km começa aqui.</h1>
         <p class="muted">Caminhe ou corra onde quiser, registre pelo GPS ao vivo, importe seu arquivo (.gpx, .tcx ou .csv) ou lance manualmente em segundos.</p>
 
@@ -561,11 +728,11 @@
               </linearGradient>
             </defs>
             <circle cx="18" cy="38" r="6" fill="#22C55E"/>
-            <text x="18" y="53" fill="#A1A1AA" font-size="9" text-anchor="middle" font-weight="700">12/01</text>
+            <text x="18" y="53" fill="#A1A1AA" font-size="9" text-anchor="middle" font-weight="700" id="svgDataIni">12/01</text>
             <circle cx="130" cy="30" r="4" fill="#F59E0B"/>
             <text x="130" y="48" fill="#A1A1AA" font-size="9" text-anchor="middle">CHECKPOINT</text>
             <circle cx="302" cy="18" r="6" fill="#FAFAFA" stroke="#22C55E" stroke-width="2.5"/>
-            <text x="296" y="36" fill="#FAFAFA" font-size="9" text-anchor="middle" font-weight="700">10/02</text>
+            <text x="296" y="36" fill="#FAFAFA" font-size="9" text-anchor="middle" font-weight="700" id="svgDataFim">10/02</text>
           </svg>
         </div>
 
@@ -591,7 +758,23 @@
             Tirar dúvida no WhatsApp
           </a>
         </div>
+        <div class="trust-strip">
+          <span>✅ Pagamento único via Pix</span>
+          <span>·</span>
+          <span>Sem assinatura</span>
+          <span>·</span>
+          <span>Sem renovação</span>
+        </div>
         <div id="installMsg" class="small" style="text-align:center; margin-top:6px;"></div>
+      </div>
+
+      <!-- MURAL DE AVISOS COMPACTO -->
+      <div id="muralBox" class="mural-card hidden">
+        <div class="mural-ico">📣</div>
+        <div>
+          <strong>Mural de Avisos</strong>
+          <p id="muralTexto"></p>
+        </div>
       </div>
 
       <div id="audioCard" class="card hidden">
@@ -607,21 +790,21 @@
             <div class="step-num">1</div>
             <div>
               <h3>Escolha seu ritmo e kit</h3>
-              <p class="small">Metas pensadas para encaixar na sua rotina, sem pressão.</p>
+              <p class="small">Metas pensadas para encaixar na sua pior semana, sem pressão.</p>
             </div>
           </div>
           <div class="step">
             <div class="step-num">2</div>
             <div>
               <h3>Registre do seu jeito</h3>
-              <p class="small">Importe arquivo (.gpx, .tcx ou .csv) do Strava/Garmin/Samsung Health, use GPS ao vivo ou lance manualmente.</p>
+              <p class="small">Importe arquivo (.gpx, .tcx ou .csv) do relógio/app, use GPS ao vivo ou lance manualmente.</p>
             </div>
           </div>
           <div class="step">
             <div class="step-num">3</div>
             <div>
               <h3>Evolua e compartilhe</h3>
-              <p class="small">Acompanhe sua constância na Minha Área, gere seu card para Stories e suba no Ranking.</p>
+              <p class="small">Acompanhe sua constância, gere seu card com silhueta do trajeto e suba no Ranking.</p>
             </div>
           </div>
         </div>
@@ -629,21 +812,24 @@
 
       <div class="card">
         <h2>Escolha seu ritmo por treino</h2>
-        <p class="small" style="margin-bottom: 10px;">Meta para manter a constância nos 30 dias:</p>
+        <p class="small" style="margin-bottom: 10px;">Toque em um ritmo para já ir para a inscrição com ele selecionado:</p>
         <div class="grid-3">
-          <div class="choice-card" style="text-align: center;">
+          <div class="choice-card" style="text-align: center;" onclick="escolherRitmoEInscrever('3K')">
+            <div style="font-size: 10px; color: var(--muted); font-weight: 700;">INICIANTE</div>
             <strong style="font-size: 20px; color: var(--red);">3 km</strong>
-            <div class="small">por treino</div>
+            <div class="small">~2 km/dia</div>
             <div style="font-size: 11px; margin-top: 4px; font-weight: 700;">Total: 60 km</div>
           </div>
-          <div class="choice-card" style="text-align: center;">
+          <div class="choice-card" style="text-align: center;" onclick="escolherRitmoEInscrever('5K')">
+            <div style="font-size: 10px; color: var(--muted); font-weight: 700;">INTERMEDIÁRIO</div>
             <strong style="font-size: 20px; color: var(--amber);">5 km</strong>
-            <div class="small">por treino</div>
+            <div class="small">~3,3 km/dia</div>
             <div style="font-size: 11px; margin-top: 4px; font-weight: 700;">Total: 100 km</div>
           </div>
-          <div class="choice-card" style="text-align: center;">
+          <div class="choice-card" style="text-align: center;" onclick="escolherRitmoEInscrever('10K')">
+            <div style="font-size: 10px; color: var(--muted); font-weight: 700;">FORTE</div>
             <strong style="font-size: 20px; color: var(--green);">10 km</strong>
-            <div class="small">por treino</div>
+            <div class="small">~5,3 km/dia</div>
             <div style="font-size: 11px; margin-top: 4px; font-weight: 700;">Total: 160 km</div>
           </div>
         </div>
@@ -651,19 +837,20 @@
 
       <div class="card">
         <h2>Escolha seu kit</h2>
+        <p class="small" style="margin-bottom: 10px;">Toque para selecionar seu kit na inscrição. Pagamento único:</p>
         <div class="grid-2" style="margin-top: 12px;">
-          <div class="choice-card">
+          <div class="choice-card" onclick="escolherKitEInscrever('DIGITAL')">
             <h3>Kit Digital</h3>
             <strong style="font-size: 22px;">R$ 29,90</strong>
             <div style="color: var(--green); font-size: 12px; font-weight: 800;">~ R$ 1,00 / dia</div>
-            <p class="small" style="margin-top: 6px;">Acesso ao app, GPS, Ranking e certificado digital.</p>
+            <p class="small" style="margin-top: 6px;">Acesso ao app, GPS, Ranking, cards e certificado digital.</p>
           </div>
-          <div class="choice-card featured">
+          <div class="choice-card featured" onclick="escolherKitEInscrever('MEDALHA')">
             <span class="badge-top">Mais escolhido</span>
             <h3>Kit Medalha</h3>
             <strong style="font-size: 22px;">R$ 49,90</strong>
             <div style="color: var(--green); font-size: 12px; font-weight: 800;">~ R$ 1,66 / dia</div>
-            <p class="small" style="margin-top: 6px;">Tudo do Digital + medalha física na sua academia parceira.</p>
+            <p class="small" style="margin-top: 6px;">Tudo do Digital + medalha física na academia parceira (Ingá/PB).</p>
           </div>
         </div>
       </div>
@@ -672,7 +859,7 @@
     <!-- ==================== ABA: INSCREVER ==================== -->
     <section id="tab-inscrever" class="tab-panel">
       <div class="card">
-        <div class="eyebrow">Lote 1 · 20 vagas iniciais</div>
+        <div class="eyebrow">Pagamento único · Sem renovação automática</div>
         <h2>Fazer minha inscrição</h2>
         <p class="small">Preencha seus dados para gerar seu acesso à Minha Área e ao pagamento Pix.</p>
 
@@ -704,6 +891,18 @@
             </div>
           </div>
 
+          <label class="field-label" for="insTipoPart">Como quer participar?</label>
+          <select id="insTipoPart" onchange="ajustarOpcaoRankingPorTipo()">
+            <option value="DESAFIO" selected>Participar do Desafio (metas e ranking)</option>
+            <option value="SO_TREINOS">Só registrar meus treinos (mesmo prazo de 30 dias)</option>
+          </select>
+
+          <label class="field-label" for="insExibirRank">Aparecer no Ranking público?</label>
+          <select id="insExibirRank">
+            <option value="SIM" selected>Sim, quero aparecer no Ranking</option>
+            <option value="NAO">Não, prefiro manter meus treinos privados</option>
+          </select>
+
           <div class="grid-2">
             <div>
               <label class="field-label" for="insModo">Como prefere registrar?</label>
@@ -715,7 +914,8 @@
             </div>
             <div>
               <label class="field-label" for="insDupla">Código dupla (opcional)</label>
-              <input id="insDupla" type="text" placeholder="Se tiver" />
+              <input id="insDupla" type="text" placeholder="Ex: DUPLA10" />
+              <div class="field-hint">Combine o mesmo código com seu parceiro(a) para treinarem juntos.</div>
             </div>
           </div>
 
@@ -731,7 +931,10 @@
 
           <label class="checkbox-row">
             <input id="insAceite" type="checkbox" required />
-            <span>Li e aceito o <strong>regulamento e o termo de saúde</strong>, confirmando que estou apto(a) para praticar atividade física.</span>
+            <span>
+              Li e aceito o <strong>regulamento, o termo de saúde</strong> e a política de não-reembolso após o início da edição (<span id="aceiteDataIni">12/01/2027</span>).
+              <button type="button" class="link-inline" onclick="abrirModalRegras(event)">ver regras</button>
+            </span>
           </label>
 
           <div id="insMsg"></div>
@@ -780,14 +983,14 @@
             </div>
             <div>
               <div class="prog-item-head">
-                <span>Distância acumulada</span>
+                <span>Distância (Caminhada/Corrida)</span>
                 <span id="progKmTxt" style="color: var(--amber);">0.0 / 100 km</span>
               </div>
               <div class="progress-track"><div id="progKmBar" class="progress-fill fill-amber"></div></div>
             </div>
             <div>
               <div class="prog-item-head">
-                <span>Minutos ativos</span>
+                <span>Minutos ativos (todas modalidades)</span>
                 <span id="progMinTxt" style="color: var(--red);">0 min</span>
               </div>
               <div class="progress-track"><div id="progMinBar" class="progress-fill fill-red"></div></div>
@@ -818,6 +1021,15 @@
                 <p class="small" style="margin: 4px 0 10px;">Strava, Garmin ou Samsung Health (<strong>.gpx, .tcx ou .csv</strong>). Lido 100% no seu celular, sem enviar arquivos.</p>
                 <input type="file" id="inputArquivoTreino" accept=".gpx,.tcx,.csv,.xml,text/csv,application/gpx+xml" />
               </div>
+
+              <details class="mini-guide">
+                <summary>▸ Como exportar do Strava / Garmin / Samsung Health?</summary>
+                <ul>
+                  <li><strong>Strava (navegador):</strong> abra o treino → ícone <strong>⋯</strong> → <em>Exportar GPX</em>.</li>
+                  <li><strong>Garmin Connect (web):</strong> abra a atividade → engrenagem → <em>Exportar como GPX/TCX</em>.</li>
+                  <li><strong>Samsung Health:</strong> abra o treino → menu <strong>⋮</strong> → <em>Baixar dados pessoais / GPX</em> (ou use o modo Manual em 10 segundos).</li>
+                </ul>
+              </details>
               <div id="arquivoMsg"></div>
             </div>
 
@@ -827,11 +1039,11 @@
                 <div class="grid-2">
                   <div>
                     <label class="field-label" for="manTipo">Modalidade</label>
-                    <select id="manTipo">
-                      <option value="caminhada">Caminhada</option>
-                      <option value="corrida">Corrida</option>
-                      <option value="bike">Bicicleta</option>
-                      <option value="funcional">Treino / Funcional</option>
+                    <select id="manTipo" onchange="atualizarAvisoModalidade('manTipo', 'manTipoAviso')">
+                      <option value="caminhada">Caminhada (Ranking km)</option>
+                      <option value="corrida">Corrida (Ranking km)</option>
+                      <option value="bike">Bicicleta (só diário)</option>
+                      <option value="funcional">Funcional (só diário)</option>
                     </select>
                   </div>
                   <div>
@@ -839,10 +1051,13 @@
                     <input id="manData" type="date" required />
                   </div>
                 </div>
+                <div id="manTipoAviso" class="small hidden" style="color:#fde68a; margin-top:4px;">
+                  ℹ️ Bike e Funcional contam dias ativos e minutos na Minha Área, mas não somam km no Ranking de corrida/caminhada.
+                </div>
                 <div class="grid-2">
                   <div>
                     <label class="field-label" for="manDist">Distância (km)</label>
-                    <input id="manDist" type="number" step="0.01" min="0.1" max="60" required placeholder="Ex: 3.5" />
+                    <input id="manDist" type="number" step="0.01" min="0" max="60" required placeholder="Ex: 3.5" />
                   </div>
                   <div>
                     <label class="field-label" for="manMin">Duração (min)</label>
@@ -865,6 +1080,17 @@
 
             <!-- GPS AO VIVO -->
             <div id="box-gps" class="hidden">
+              <label class="field-label" for="gpsTipo" style="margin-top:0;">Escolha a modalidade antes de iniciar</label>
+              <select id="gpsTipo" onchange="atualizarAvisoModalidade('gpsTipo', 'gpsTipoAviso')">
+                <option value="caminhada">Caminhada (Ranking km)</option>
+                <option value="corrida">Corrida (Ranking km)</option>
+                <option value="bike">Bicicleta (só diário)</option>
+                <option value="funcional">Funcional (só diário)</option>
+              </select>
+              <div id="gpsTipoAviso" class="small hidden" style="color:#fde68a; margin-top:4px;">
+                ℹ️ Bike e Funcional contam dias ativos e minutos na Minha Área, mas não somam km no Ranking de corrida/caminhada.
+              </div>
+
               <div class="gps-metrics">
                 <div class="metric-box"><strong id="gpsKm">0.00</strong><span>km</span></div>
                 <div class="metric-box"><strong id="gpsTempo">00:00</strong><span>tempo</span></div>
@@ -880,11 +1106,12 @@
           </div>
         </div>
 
-        <!-- Saúde Privada (só na Minha Área) -->
+        <!-- Saúde Privada & Ritmo Médio (só na Minha Área) -->
         <div class="card">
           <div class="eyebrow" style="color: var(--amber);">Dados privados</div>
           <h3>Resumo de esforço</h3>
-          <div class="stats-grid" style="margin-top: 8px;">
+          <div class="stats-grid" style="grid-template-columns: repeat(2, 1fr); margin-top: 8px;">
+            <div class="stat"><strong id="privPace">--:--</strong><span>ritmo médio (/km)</span></div>
             <div class="stat"><strong id="privKcal">0</strong><span>kcal totais</span></div>
             <div class="stat"><strong id="privFcMed">--</strong><span>FC média</span></div>
             <div class="stat"><strong id="privFcMax">--</strong><span>FC máx</span></div>
@@ -894,7 +1121,7 @@
         <!-- Calendário 30 dias (12/01 a 10/02/2027) -->
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h3>Constância (12/01 a 10/02)</h3>
+            <h3 id="calTitulo">Constância (12/01 a 10/02)</h3>
             <span id="streakTxt" class="small" style="color: var(--amber); font-weight: 800;">Sequência: 0d</span>
           </div>
           <div id="calGrid" class="cal-grid"></div>
@@ -923,8 +1150,18 @@
           <div class="locked-body">
             <div class="eyebrow" style="color: var(--green);">Stories &amp; Feed</div>
             <h3>Card compartilhável</h3>
-            <p class="small" style="margin-bottom: 10px;">Gere sua imagem em fundo escuro com a logo oficial para postar sem expor batimentos cardíacos.</p>
-            <div class="grid-2">
+            <p class="small" style="margin-bottom: 8px;">Gere sua imagem em fundo escuro com a logo oficial sem expor batimentos cardíacos ou ruas.</p>
+
+            <label class="card-opt-row">
+              <input type="checkbox" id="chkCardPace" checked />
+              <span>Mostrar ritmo médio (pace em min/km)</span>
+            </label>
+            <label class="card-opt-row" id="wrapChkCardTrajeto">
+              <input type="checkbox" id="chkCardTrajeto" checked />
+              <span>Mostrar silhueta do último trajeto GPS/arquivo</span>
+            </label>
+
+            <div class="grid-2" style="margin-top:8px;">
               <button type="button" class="btn-ghost btn-sm" onclick="gerarCardSocial('1:1')">Gerar 1:1 (Feed)</button>
               <button type="button" class="btn-green btn-sm" onclick="gerarCardSocial('9:16')">Gerar 9:16 (Stories)</button>
             </div>
@@ -953,7 +1190,15 @@
           </div>
           <button class="btn-ghost btn-sm" style="width: auto;" onclick="carregarRanking()">Atualizar</button>
         </div>
-        <p class="small" style="margin-bottom: 10px;">Ordenado por <strong>Dias ativos</strong>, <strong>Km acumulados</strong> e <strong>Minutos ativos</strong>. Dados de saúde nunca são expostos.</p>
+
+        <div class="filter-pills">
+          <button type="button" class="filter-pill active" id="rf-TODOS" onclick="filtrarRanking('TODOS')">Todos</button>
+          <button type="button" class="filter-pill" id="rf-3K" onclick="filtrarRanking('3K')">3K</button>
+          <button type="button" class="filter-pill" id="rf-5K" onclick="filtrarRanking('5K')">5K</button>
+          <button type="button" class="filter-pill" id="rf-10K" onclick="filtrarRanking('10K')">10K</button>
+        </div>
+
+        <p class="small" style="margin-bottom: 10px;">Ordenado por <strong>Dias ativos</strong>, <strong>Km (Caminhada/Corrida)</strong> e <strong>Minutos</strong>. Dados de saúde nunca são expostos.</p>
         <div id="rankingLista"><p class="small">Carregando ranking...</p></div>
       </div>
     </section>
@@ -1000,7 +1245,18 @@
     <div class="modal-card">
       <div class="eyebrow" style="color: var(--amber);">Confirmação humana</div>
       <h2 id="confTitulo">Identificamos seu treino</h2>
-      <p id="confResumo" class="small" style="margin-bottom: 8px;"></p>
+      <p id="confResumo" class="small" style="margin-bottom: 6px;"></p>
+
+      <!-- Silhueta do trajeto (oculta se não houver GPS) -->
+      <div id="confTrajetoBox" class="route-preview-box hidden">
+        <canvas id="confTrajetoCanvas" width="380" height="110"></canvas>
+        <div class="small" style="font-size:10px; margin-top:2px;">Silhueta minimalista (sem ruas por privacidade · não é salva na planilha)</div>
+      </div>
+
+      <div class="pace-banner">
+        <span>Ritmo médio (Pace):</span>
+        <strong id="confPace">--:-- /km</strong>
+      </div>
 
       <div class="grid-2">
         <div>
@@ -1009,13 +1265,17 @@
         </div>
         <div>
           <label class="field-label" for="confTipo">Modalidade</label>
-          <select id="confTipo">
-            <option value="caminhada">Caminhada</option>
-            <option value="corrida">Corrida</option>
-            <option value="bike">Bicicleta</option>
-            <option value="funcional">Funcional</option>
+          <select id="confTipo" onchange="atualizarPaceModal()">
+            <option value="caminhada">Caminhada (Ranking)</option>
+            <option value="corrida">Corrida (Ranking)</option>
+            <option value="bike">Bicicleta (só diário)</option>
+            <option value="funcional">Funcional (só diário)</option>
           </select>
         </div>
+      </div>
+
+      <div id="confModalidadeAviso" class="small hidden" style="color:#fde68a; margin-top:6px;">
+        ℹ️ Bike e Funcional contam dias e minutos na Minha Área, sem somar km no Ranking.
       </div>
 
       <div class="grid-2">
@@ -1032,11 +1292,11 @@
       <div class="grid-2">
         <div>
           <label class="field-label" for="confMin">Duração (min)</label>
-          <input id="confMin" type="number" min="1" max="600" />
+          <input id="confMin" type="number" min="1" max="600" oninput="atualizarPaceModal()" />
         </div>
         <div>
           <label class="field-label" for="confDist">Distância (km)</label>
-          <input id="confDist" type="number" step="0.01" min="0.1" max="60" />
+          <input id="confDist" type="number" step="0.01" min="0" max="60" oninput="atualizarPaceModal()" />
         </div>
       </div>
 
@@ -1056,6 +1316,22 @@
         <button type="button" class="btn-ghost" onclick="fecharModalConfirmacao()">Cancelar</button>
         <button type="button" id="btnConfSalvar" class="btn-green" onclick="confirmarEEnviarTreino()">Confirmar e salvar</button>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE REGRAS / REGULAMENTO -->
+  <div id="modalRegras" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="eyebrow" style="color: var(--amber);">Regulamento e Privacidade</div>
+      <h2>Regras do Desafio</h2>
+      <div style="font-size:13px; color:#E4E4E7; display:grid; gap:10px; margin:10px 0 14px;">
+        <p><strong>1. Pagamento único:</strong> sem mensalidade, sem assinatura e sem renovação automática.</p>
+        <p><strong>2. Política de não-reembolso:</strong> respeitado o prazo legal aplicável, <strong>após o início da edição em <span id="regrasDataIni">12/01/2027</span></strong> (ou outra data definida pelo ADM) não há reembolso do valor pago, pois a vaga e a operação já estarão em andamento.</p>
+        <p><strong>3. Termo de saúde:</strong> ao se inscrever, você declara estar apto(a) para praticar atividade física e respeitar seus próprios limites.</p>
+        <p><strong>4. Justiça no Ranking:</strong> apenas <strong>Caminhada e Corrida</strong> somam quilômetros no Ranking. <strong>Bike e Funcional</strong> podem ser registrados normalmente e contam dias ativos e minutos na sua Minha Área. Treinos com ritmo incompatível passam por conferência.</p>
+        <p><strong>5. Privacidade:</strong> calorias, batimentos cardíacos e silhueta de trajeto nunca são exibidos no Ranking público (e o trajeto não é salvo na planilha).</p>
+      </div>
+      <button type="button" class="btn-primary" onclick="fecharModalRegras()">Entendi e fechar</button>
     </div>
   </div>
 
@@ -1086,14 +1362,106 @@
     let ultimoResumoAtleta = null;
     let deferredInstallPrompt = null;
 
+    let dataInicioEdicaoIso = '2027-01-12';
+    let dataFimEdicaoIso = '2027-02-10';
+    let whatsappAtendimento = WHATSAPP_SUPORTE;
+    let rankingCache = [];
+    let filtroRankingAtual = 'TODOS';
+
     let gpsWatchId = null;
     let gpsTimerId = null;
     let gpsStartMs = 0;
     let gpsDistKm = 0;
     let gpsUltimoPonto = null;
-    let pendingTreino = { fc_max: 0 };
+    let gpsPontos = [];
+    let pendingTreino = { fc_max: 0, trajeto: [] };
+    let ultimoTrajetoLocal = []; // Mantido só na memória do celular (nunca vai para planilha)
 
-    // Aplica ou remove o Modo Vitrine (cadeado leve + disabled em todos os controles)
+    // ==================== HELPERS DE FORMATAÇÃO ====================
+    function isoParaBr(iso, comAno = true) {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}/.test(iso)) return iso || '';
+      const [y, m, d] = iso.slice(0, 10).split('-');
+      return comAno ? `${d}/${m}/${y}` : `${d}/${m}`;
+    }
+
+    function formatarPace(distKm, tempoMin) {
+      if (!distKm || distKm <= 0 || !tempoMin || tempoMin <= 0) return '--:--';
+      const pace = tempoMin / distKm;
+      if (!isFinite(pace) || pace <= 0 || pace > 60) return '--:--';
+      let mins = Math.floor(pace);
+      let secs = Math.round((pace - mins) * 60);
+      if (secs === 60) { mins++; secs = 0; }
+      return `${mins}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function paceSegParaTexto(paceSeg) {
+      if (!paceSeg || paceSeg <= 0) return '--:--';
+      const mins = Math.floor(paceSeg / 60);
+      const secs = Math.round(paceSeg % 60);
+      if (mins > 60) return '--:--';
+      return `${mins}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function simplificarPontos(pts, maxPts = 60) {
+      if (!Array.isArray(pts) || pts.length <= maxPts) return pts || [];
+      const out = [];
+      const passo = (pts.length - 1) / (maxPts - 1);
+      for (let i = 0; i < maxPts; i++) {
+        out.push(pts[Math.round(i * passo)]);
+      }
+      return out;
+    }
+
+    function desenharSilhueta(ctx, pts, x, y, w, h, lineWidth = 4) {
+      if (!pts || pts.length < 2) return false;
+      let minLat = Infinity, maxLat = -Infinity, minLon = Infinity, maxLon = -Infinity;
+      pts.forEach(p => {
+        if (p.lat < minLat) minLat = p.lat;
+        if (p.lat > maxLat) maxLat = p.lat;
+        if (p.lon < minLon) minLon = p.lon;
+        if (p.lon > maxLon) maxLon = p.lon;
+      });
+      const pad = Math.min(w, h) * 0.14;
+      const spanLat = Math.max(maxLat - minLat, 0.0001);
+      const spanLon = Math.max(maxLon - minLon, 0.0001);
+      const scale = Math.min((w - pad * 2) / spanLon, (h - pad * 2) / spanLat);
+      const offsetX = x + (w - spanLon * scale) / 2;
+      const offsetY = y + (h - spanLat * scale) / 2;
+
+      const toXY = (p) => ({
+        px: offsetX + (p.lon - minLon) * scale,
+        py: offsetY + (maxLat - p.lat) * scale
+      });
+
+      const grad = ctx.createLinearGradient(x, y, x + w, y + h);
+      grad.addColorStop(0, '#EF4444');
+      grad.addColorStop(0.5, '#F59E0B');
+      grad.addColorStop(1, '#22C55E');
+
+      ctx.save();
+      ctx.beginPath();
+      pts.forEach((p, i) => {
+        const { px, py } = toXY(p);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      });
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = lineWidth;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+
+      const ini = toXY(pts[0]);
+      const fim = toXY(pts[pts.length - 1]);
+      ctx.fillStyle = '#22C55E';
+      ctx.beginPath(); ctx.arc(ini.px, ini.py, lineWidth * 1.4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#FAFAFA';
+      ctx.beginPath(); ctx.arc(fim.px, fim.py, lineWidth * 1.4, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+      return true;
+    }
+
+    // ==================== BLOQUEIO (MODO VITRINE) ====================
     function aplicarEstadoBloqueio(aprovado, estadoLower) {
       const msgLock = estadoLower === 'recusada'
         ? '🔒 Inscrição não aprovada. Fale com a organização pelo WhatsApp.'
@@ -1124,7 +1492,7 @@
       }
     }
 
-    // Captura beforeinstallprompt para botão discreto de instalação
+    // ==================== PWA INSTALL ====================
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
@@ -1149,6 +1517,7 @@
       msg.textContent = 'No navegador do celular, toque no menu (⋮ ou compartilhar) e escolha "Adicionar à tela inicial".';
     }
 
+    // ==================== API & NAVEGAÇÃO ====================
     async function apiPost(payload) {
       const res = await fetch(API_URL, {
         method: 'POST',
@@ -1178,6 +1547,54 @@
       if (nome === 'adm' && admToken) mostrarAdmLogado();
     }
 
+    function destacarCampo(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('field-highlight');
+      setTimeout(() => el.classList.remove('field-highlight'), 1800);
+    }
+
+    function escolherRitmoEInscrever(ritmo) {
+      const sel = document.getElementById('insRitmo');
+      if (sel) sel.value = ritmo;
+      irParaAba('inscrever');
+      setTimeout(() => destacarCampo('insRitmo'), 250);
+    }
+
+    function escolherKitEInscrever(kit) {
+      const sel = document.getElementById('insKit');
+      if (sel) sel.value = kit;
+      irParaAba('inscrever');
+      setTimeout(() => destacarCampo('insKit'), 250);
+    }
+
+    function ajustarOpcaoRankingPorTipo() {
+      const tipoPart = document.getElementById('insTipoPart').value;
+      const selRank = document.getElementById('insExibirRank');
+      if (tipoPart === 'SO_TREINOS') {
+        selRank.value = 'NAO';
+        selRank.disabled = true;
+      } else {
+        selRank.disabled = false;
+      }
+    }
+
+    function abrirModalRegras(e) {
+      if (e) e.preventDefault();
+      document.getElementById('regrasDataIni').textContent = isoParaBr(dataInicioEdicaoIso, true);
+      document.getElementById('modalRegras').classList.remove('hidden');
+    }
+    function fecharModalRegras() {
+      document.getElementById('modalRegras').classList.add('hidden');
+    }
+
+    function atualizarAvisoModalidade(selectId, avisoId) {
+      const val = document.getElementById(selectId).value;
+      const aviso = document.getElementById(avisoId);
+      if (!aviso) return;
+      aviso.classList.toggle('hidden', val === 'caminhada' || val === 'corrida');
+    }
+
     function trocarModoRegistro(modo) {
       if (!atletaAprovado) return;
       ['arquivo', 'manual', 'gps'].forEach(m => {
@@ -1195,9 +1612,7 @@
       logoTimer = setTimeout(() => { logoClicks = 0; }, 900);
     });
 
-    // Data padrão de hoje no manual
-    const hojeIso = new Date().toISOString().slice(0, 10);
-    document.getElementById('manData').value = hojeIso;
+    document.getElementById('manData').value = new Date().toISOString().slice(0, 10);
 
     // ==================== PÚBLICO ====================
     async function carregarPublico() {
@@ -1211,12 +1626,43 @@
       try {
         const data = await apiPost({ action: 'publico' });
         if (!data.ok || !data.edicao) return;
+
+        dataInicioEdicaoIso = data.edicao.data_inicio || dataInicioEdicaoIso;
+        dataFimEdicaoIso = data.edicao.data_fim || dataFimEdicaoIso;
+        if (data.whatsapp_comprovantes) whatsappAtendimento = data.whatsapp_comprovantes;
+
+        const iniBr = isoParaBr(dataInicioEdicaoIso, false);
+        const fimBr = isoParaBr(dataFimEdicaoIso, true);
+        const iniBrFull = isoParaBr(dataInicioEdicaoIso, true);
+
+        document.getElementById('heroPeriodo').textContent = `Edição Teste · ${iniBr} a ${fimBr}`;
+        document.getElementById('svgDataIni').textContent = iniBr;
+        document.getElementById('svgDataFim').textContent = isoParaBr(dataFimEdicaoIso, false);
+        document.getElementById('aceiteDataIni').textContent = iniBrFull;
+        document.getElementById('calTitulo').textContent = `Constância (${iniBr} a ${isoParaBr(dataFimEdicaoIso, false)})`;
+
+        document.getElementById('btnWhatsDuvida').href =
+          `https://wa.me/${whatsappAtendimento}?text=${encodeURIComponent('Olá! Tenho uma dúvida sobre o Desafio Rota Ativa.')}`;
+
         const aprovados = Number(data.edicao.inscritos_aprovados || 0);
         const vagasTotal = Number(data.edicao.vagas_total || 50);
         document.getElementById('statVagas').textContent = vagasTotal;
         if (aprovados >= 5) {
           document.getElementById('statSocial').textContent = aprovados;
           document.getElementById('statSocialLabel').textContent = 'Inscritos ativos';
+        } else {
+          document.getElementById('statSocial').textContent = iniBr;
+          document.getElementById('statSocialLabel').textContent = 'Largada oficial';
+        }
+
+        // Mural de Avisos
+        const muralBox = document.getElementById('muralBox');
+        const muralTxt = (data.mural_aviso || '').trim();
+        if (muralTxt) {
+          document.getElementById('muralTexto').textContent = muralTxt;
+          muralBox.classList.remove('hidden');
+        } else {
+          muralBox.classList.add('hidden');
         }
       } catch (e) {
         console.warn('Sem resposta pública no momento:', e);
@@ -1264,6 +1710,7 @@
       btn.disabled = true; btn.textContent = 'Enviando...'; setMsg('insMsg', '');
       try {
         const params = new URLSearchParams(window.location.search);
+        const tipoPart = document.getElementById('insTipoPart').value;
         const res = await apiPost({
           action: 'inscrever',
           nome: document.getElementById('insNome').value.trim(),
@@ -1271,6 +1718,8 @@
           cidade: document.getElementById('insCidade').value.trim(),
           ritmo: document.getElementById('insRitmo').value,
           kit: document.getElementById('insKit').value,
+          tipo_participacao: tipoPart,
+          exibir_ranking: tipoPart === 'SO_TREINOS' ? 'NAO' : document.getElementById('insExibirRank').value,
           senha: document.getElementById('insSenha').value,
           aceite_regulamento: true,
           modo_registro: document.getElementById('insModo').value,
@@ -1285,6 +1734,7 @@
         }
         setMsg('insMsg', res.lista_espera ? res.mensagem : 'Inscrição realizada! Redirecionando para a Minha Área...', 'ok');
         e.target.reset();
+        document.getElementById('insExibirRank').disabled = false;
         cupomAtivo = null;
         document.getElementById('cupom-feedback').textContent = '';
         if (!res.lista_espera) setTimeout(() => irParaAba('area'), 1100);
@@ -1342,7 +1792,7 @@
     function renderizarCalendario(diasLista) {
       const grid = document.getElementById('calGrid');
       const set = new Set(diasLista || []);
-      const inicio = new Date('2027-01-12T12:00:00');
+      const inicio = new Date((dataInicioEdicaoIso || '2027-01-12') + 'T12:00:00');
       const hoje = new Date().toISOString().slice(0, 10);
       let html = '';
       for (let i = 0; i < 30; i++) {
@@ -1359,9 +1809,9 @@
 
     function renderizarGraficoBarras(atividades) {
       const box = document.getElementById('barsChart');
-      const aprovadas = (atividades || []).filter(a => a.estado === 'aprovada').slice(0, 7).reverse();
+      const aprovadas = (atividades || []).filter(a => a.estado === 'aprovada' && a.conta_ranking_km !== false).slice(0, 7).reverse();
       if (!aprovadas.length) {
-        box.innerHTML = '<span class="small" style="margin:auto; text-align:center;">Seu 1º treino desbloqueia o gráfico de barras semáforo.</span>';
+        box.innerHTML = '<span class="small" style="margin:auto; text-align:center;">Seu 1º treino de caminhada/corrida desbloqueia o gráfico semáforo.</span>';
         return;
       }
       const maxKm = Math.max(...aprovadas.map(a => Number(a.distancia_km || 0)), 1);
@@ -1377,6 +1827,19 @@
       }).join('');
     }
 
+    async function copiarTextoPix(texto, btnEl) {
+      try {
+        await navigator.clipboard.writeText(texto);
+        if (btnEl) {
+          const orig = btnEl.textContent;
+          btnEl.textContent = '✅ Chave copiada!';
+          setTimeout(() => { btnEl.textContent = orig; }, 2200);
+        }
+      } catch {
+        prompt('Copie a chave Pix abaixo:', texto);
+      }
+    }
+
     async function carregarMinhaArea() {
       if (!atletaToken) return;
       document.getElementById('areaLoginCard').classList.add('hidden');
@@ -1386,25 +1849,32 @@
         const res = await apiPost({ action: 'minha_area', token: atletaToken });
         if (!res.ok) { sairAtleta(); return; }
 
+        if (res.edicao && res.edicao.data_inicio) {
+          dataInicioEdicaoIso = res.edicao.data_inicio;
+          dataFimEdicaoIso = res.edicao.data_fim || dataFimEdicaoIso;
+        }
+
         const p = res.participante || {};
         const pr = res.progresso || {};
         const diasAtivos = Number(pr.dias_ativos || 0);
         const kmFeito = Number(pr.km_feitos || 0);
         const metaKm = Number(pr.meta_km || 100);
         const minTotais = Number(pr.minutos_totais || 0);
+        const paceMedioTxt = paceSegParaTexto(pr.pace_medio_seg_km || 0);
         const diasLista = pr.dias_lista || [];
         const streak = calcularMaiorSequencia(diasLista);
 
-        ultimoResumoAtleta = { nome: p.nome || 'Atleta', diasAtivos, kmFeito, minTotais, metaKm, streak };
+        ultimoResumoAtleta = { nome: p.nome || 'Atleta', diasAtivos, kmFeito, minTotais, metaKm, streak, paceTxt: paceMedioTxt };
 
         const statusEl = document.getElementById('atletaStatus');
         const stLower = String(p.estado || '').toLowerCase();
         atletaAprovado = stLower === 'aprovada';
 
+        const modeLabel = p.tipo_participacao === 'SO_TREINOS' ? ' · Só treinos' : (p.exibir_ranking === 'NAO' ? ' · Fora do ranking' : '');
         document.getElementById('atletaNome').textContent = p.nome || 'Atleta';
         statusEl.textContent = (p.estado || 'ativo').toUpperCase();
         statusEl.style.color = atletaAprovado ? 'var(--green)' : (stLower === 'recusada' ? 'var(--red)' : 'var(--amber)');
-        document.getElementById('atletaMetaInfo').textContent = `Ritmo ${p.ritmo || ''} · Kit ${p.kit || ''}`;
+        document.getElementById('atletaMetaInfo').textContent = `Ritmo ${p.ritmo || ''} · Kit ${p.kit || ''}${modeLabel}`;
 
         aplicarEstadoBloqueio(atletaAprovado, stLower);
 
@@ -1417,6 +1887,7 @@
         document.getElementById('progMinTxt').textContent = `${minTotais} min`;
         document.getElementById('progMinBar').style.width = `${Math.min(100, (minTotais / 900) * 100)}%`;
 
+        document.getElementById('privPace').textContent = paceMedioTxt;
         document.getElementById('privKcal').textContent = Number(pr.calorias_totais || 0);
         document.getElementById('privFcMed').textContent = pr.fc_media_geral ? `${pr.fc_media_geral} bpm` : '--';
         document.getElementById('privFcMax').textContent = pr.fc_max_geral ? `${pr.fc_max_geral} bpm` : '--';
@@ -1432,23 +1903,41 @@
 
         const pagBox = document.getElementById('atletaPagamentoBox');
         if (stLower === 'aguardando pagamento') {
+          const pag = res.pagamento || {};
+          const waNum = pag.whatsapp_comprovantes || whatsappAtendimento || WHATSAPP_SUPORTE;
+          const pixChave = pag.copia_e_cola || pag.pix_chave || '';
+          const valorStr = pag.valor_formatado ? ` (${pag.valor_formatado})` : '';
           pagBox.classList.remove('hidden');
-          pagBox.innerHTML = `<strong>Aguardando aprovação/Pix.</strong> Envie o comprovante para liberar seu acesso:<br><a class="btn-whats-box" href="https://wa.me/${WHATSAPP_SUPORTE}?text=${encodeURIComponent('Olá! Fiz minha inscrição (' + (p.nome || '') + ') no Desafio Rota Ativa e quero confirmar o Pix.')}" target="_blank" rel="noopener">📲 Chamar no WhatsApp</a>`;
+          pagBox.innerHTML = `
+            <strong>Aguardando aprovação/Pix${valorStr}.</strong> Envie o comprovante para liberar seu acesso imediato:
+            <div style="display:grid; gap:8px; margin-top:8px;">
+              ${pixChave ? `<button type="button" class="btn-pix-copy" id="btnCopiarPix">📋 Copiar chave Pix</button>` : ''}
+              <a class="btn-whats-box" href="https://wa.me/${waNum}?text=${encodeURIComponent('Olá! Fiz minha inscrição (' + (p.nome || '') + ') no Desafio Rota Ativa e quero confirmar o Pix.')}" target="_blank" rel="noopener">📲 Enviar comprovante no WhatsApp</a>
+            </div>`;
+          const btnPix = document.getElementById('btnCopiarPix');
+          if (btnPix && pixChave) {
+            btnPix.onclick = () => copiarTextoPix(pixChave, btnPix);
+          }
         } else {
           pagBox.classList.add('hidden');
         }
 
         const lista = document.getElementById('atletaTreinos');
         const treinos = res.atividades || [];
-        lista.innerHTML = treinos.length ? treinos.map(t => `
-          <div class="list-row">
-            <div>
-              <strong>${Number(t.distancia_km || 0).toFixed(2)} km</strong>
-              <div class="small">${t.data_treino || ''} · ${t.tempo_min || 0} min · ${t.origem || 'treino'}${t.fc_media ? ` · ${t.fc_media} bpm` : ''}</div>
-            </div>
-            <span class="small" style="font-weight:700; color:${t.estado === 'aprovada' ? '#22C55E' : '#F59E0B'};">${t.estado || 'enviado'}</span>
-          </div>
-        `).join('') : '<p class="small">Nenhum treino registrado ainda.</p>';
+        lista.innerHTML = treinos.length ? treinos.map(t => {
+          const isDiario = t.conta_ranking_km === false || ['bike', 'funcional'].includes((t.tipo || '').toLowerCase());
+          const paceStr = (!isDiario && t.pace_seg_km > 0) ? ` · ${paceSegParaTexto(t.pace_seg_km)}/km` : '';
+          return `
+            <div class="list-row">
+              <div>
+                <strong>${t.distancia_km > 0 ? Number(t.distancia_km).toFixed(2) + ' km' : (t.tempo_min || 0) + ' min'}</strong>
+                <span class="small" style="text-transform:capitalize;">${t.tipo || ''}</span>
+                ${isDiario ? '<span class="tag-diario">só diário</span>' : ''}
+                <div class="small">${t.data_treino || ''} · ${t.tempo_min || 0} min${paceStr} · ${t.origem || 'treino'}${t.fc_media ? ` · ${t.fc_media} bpm` : ''}</div>
+              </div>
+              <span class="small" style="font-weight:700; color:${t.estado === 'aprovada' ? '#22C55E' : '#F59E0B'};">${t.estado || 'enviado'}</span>
+            </div>`;
+        }).join('') : '<p class="small">Nenhum treino registrado ainda.</p>';
       } catch (e) {
         console.warn('Erro ao carregar minha_area:', e);
       }
@@ -1470,11 +1959,15 @@
       const pts = [...xml.getElementsByTagName('trkpt')];
       if (!pts.length) throw new Error('Nenhum ponto de trajeto encontrado no GPX.');
       let dist = 0, prev = null, firstT = null, lastT = null, hrSum = 0, hrCnt = 0, hrMax = 0;
+      const rawPts = [];
       pts.forEach(pt => {
         const lat = parseFloat(pt.getAttribute('lat'));
         const lon = parseFloat(pt.getAttribute('lon'));
-        if (prev) dist += haversineKm(prev.lat, prev.lon, lat, lon);
-        prev = { lat, lon };
+        if (!isNaN(lat) && !isNaN(lon)) {
+          if (prev) dist += haversineKm(prev.lat, prev.lon, lat, lon);
+          prev = { lat, lon };
+          rawPts.push({ lat, lon });
+        }
         const tEl = pt.getElementsByTagName('time')[0];
         if (tEl && tEl.textContent) {
           const ms = Date.parse(tEl.textContent);
@@ -1497,7 +1990,8 @@
         tempo_min: tempoMin,
         calorias: 0,
         fc_media: hrCnt ? Math.round(hrSum / hrCnt) : 0,
-        fc_max: hrMax
+        fc_max: hrMax,
+        trajeto: simplificarPontos(rawPts, 60)
       };
     }
 
@@ -1505,6 +1999,7 @@
       const xml = new DOMParser().parseFromString(text, 'text/xml');
       const laps = [...xml.getElementsByTagName('Lap')];
       let totalSec = 0, totalMeters = 0, totalKcal = 0, startIso = '', hrSum = 0, hrCnt = 0, hrMax = 0;
+      const rawPts = [];
       laps.forEach(lap => {
         if (!startIso && lap.getAttribute('StartTime')) startIso = lap.getAttribute('StartTime');
         const ts = lap.getElementsByTagName('TotalTimeSeconds')[0];
@@ -1513,6 +2008,15 @@
         if (ts) totalSec += parseFloat(ts.textContent) || 0;
         if (dm) totalMeters += parseFloat(dm.textContent) || 0;
         if (kc) totalKcal += parseFloat(kc.textContent) || 0;
+      });
+      [...xml.getElementsByTagName('Position')].forEach(pos => {
+        const latEl = pos.getElementsByTagName('LatitudeDegrees')[0];
+        const lonEl = pos.getElementsByTagName('LongitudeDegrees')[0];
+        if (latEl && lonEl) {
+          const lat = parseFloat(latEl.textContent);
+          const lon = parseFloat(lonEl.textContent);
+          if (!isNaN(lat) && !isNaN(lon)) rawPts.push({ lat, lon });
+        }
       });
       [...xml.getElementsByTagName('HeartRateBpm')].forEach(node => {
         const v = node.getElementsByTagName('Value')[0];
@@ -1533,7 +2037,8 @@
         tempo_min: tempoMin,
         calorias: Math.round(totalKcal),
         fc_media: hrCnt ? Math.round(hrSum / hrCnt) : 0,
-        fc_max: hrMax
+        fc_max: hrMax,
+        trajeto: simplificarPontos(rawPts, 60)
       };
     }
 
@@ -1563,7 +2068,8 @@
         tempo_min: tempoMin,
         calorias: kcal,
         fc_media: fc,
-        fc_max: 0
+        fc_max: 0,
+        trajeto: []
       };
     }
 
@@ -1598,11 +2104,12 @@
         tipo: document.getElementById('manTipo').value,
         data_treino: document.getElementById('manData').value || new Date().toISOString().slice(0, 10),
         hora_treino: '',
-        distancia_km: Number(document.getElementById('manDist').value),
-        tempo_min: Number(document.getElementById('manMin').value),
+        distancia_km: Number(document.getElementById('manDist').value || 0),
+        tempo_min: Number(document.getElementById('manMin').value || 0),
         calorias: Number(document.getElementById('manKcal').value || 0),
         fc_media: Number(document.getElementById('manFc').value || 0),
-        fc_max: 0
+        fc_max: 0,
+        trajeto: []
       });
     });
 
@@ -1615,7 +2122,7 @@
       if (!atletaAprovado) return;
       if (!navigator.geolocation) { setMsg('gpsMsg', 'Seu navegador não suporta GPS.', 'err'); return; }
       setMsg('gpsMsg', '');
-      gpsDistKm = 0; gpsUltimoPonto = null; gpsStartMs = Date.now();
+      gpsDistKm = 0; gpsUltimoPonto = null; gpsPontos = []; gpsStartMs = Date.now();
       document.getElementById('gpsKm').textContent = '0.00';
       document.getElementById('gpsTempo').textContent = '00:00';
       document.getElementById('gpsPace').textContent = '--:--';
@@ -1626,8 +2133,7 @@
         const seg = Math.floor((Date.now() - gpsStartMs) / 1000);
         document.getElementById('gpsTempo').textContent = formatarTempo(seg);
         if (gpsDistKm > 0.05) {
-          const pace = (seg / 60) / gpsDistKm;
-          document.getElementById('gpsPace').textContent = `${Math.floor(pace)}:${String(Math.round((pace % 1) * 60)).padStart(2, '0')}`;
+          document.getElementById('gpsPace').textContent = formatarPace(gpsDistKm, seg / 60);
         }
       }, 1000);
 
@@ -1640,7 +2146,10 @@
             if (delta >= 0.005 && delta < 0.5) {
               gpsDistKm += delta;
               document.getElementById('gpsKm').textContent = gpsDistKm.toFixed(2);
+              gpsPontos.push({ lat: latitude, lon: longitude });
             }
+          } else {
+            gpsPontos.push({ lat: latitude, lon: longitude });
           }
           gpsUltimoPonto = { lat: latitude, lon: longitude };
         },
@@ -1659,31 +2168,60 @@
       const agora = new Date();
       abrirModalConfirmacao({
         origem: 'GPS',
-        tipo: 'caminhada',
+        tipo: document.getElementById('gpsTipo').value || 'caminhada',
         data_treino: agora.toISOString().slice(0, 10),
         hora_treino: agora.toTimeString().slice(0, 5),
         distancia_km: Number(gpsDistKm.toFixed(2)),
         tempo_min: Math.max(1, Math.round((Date.now() - gpsStartMs) / 60000)),
         calorias: 0,
         fc_media: 0,
-        fc_max: 0
+        fc_max: 0,
+        trajeto: simplificarPontos(gpsPontos, 60)
       });
     }
 
     // ==================== CONFIRMAÇÃO HUMANA ====================
+    function atualizarPaceModal() {
+      const dist = Number(document.getElementById('confDist').value || 0);
+      const min = Number(document.getElementById('confMin').value || 0);
+      const tipo = document.getElementById('confTipo').value;
+      const isDiario = tipo === 'bike' || tipo === 'funcional';
+      document.getElementById('confModalidadeAviso').classList.toggle('hidden', !isDiario);
+      document.getElementById('confPace').textContent = (dist > 0 && min > 0)
+        ? `${formatarPace(dist, min)} /km`
+        : '--:-- /km';
+    }
+
     function abrirModalConfirmacao(d) {
       if (!atletaAprovado) return;
-      pendingTreino = { fc_max: Number(d.fc_max || 0) };
+      const trajeto = Array.isArray(d.trajeto) ? simplificarPontos(d.trajeto, 60) : [];
+      pendingTreino = { fc_max: Number(d.fc_max || 0), trajeto };
+
       document.getElementById('confOrigem').value = d.origem || 'MANUAL';
       document.getElementById('confTipo').value = d.tipo || 'caminhada';
       document.getElementById('confData').value = d.data_treino || new Date().toISOString().slice(0, 10);
       document.getElementById('confHora').value = d.hora_treino || '';
       document.getElementById('confMin').value = d.tempo_min || 30;
-      document.getElementById('confDist').value = d.distancia_km || 0;
+      document.getElementById('confDist').value = d.distancia_km ?? 0;
       document.getElementById('confKcal').value = d.calorias || 0;
       document.getElementById('confFc').value = d.fc_media || 0;
       document.getElementById('confResumo').textContent =
         `Identificamos: ${d.tempo_min || 0} min · ${Number(d.distancia_km || 0).toFixed(2)} km · ${d.calorias || 0} kcal · ${d.fc_media || 0} bpm — confirme ou ajuste abaixo.`;
+
+      // Silhueta minimalista no modal (oculta se CSV/Manual sem pontos)
+      const tBox = document.getElementById('confTrajetoBox');
+      if (trajeto.length >= 2) {
+        const cvs = document.getElementById('confTrajetoCanvas');
+        const ctx = cvs.getContext('2d');
+        ctx.fillStyle = '#09090B';
+        ctx.fillRect(0, 0, cvs.width, cvs.height);
+        desenharSilhueta(ctx, trajeto, 0, 0, cvs.width, cvs.height, 3.5);
+        tBox.classList.remove('hidden');
+      } else {
+        tBox.classList.add('hidden');
+      }
+
+      atualizarPaceModal();
       setMsg('confMsg', '');
       document.getElementById('modalConfirmar').classList.remove('hidden');
     }
@@ -1698,19 +2236,25 @@
         return;
       }
       const btn = document.getElementById('btnConfSalvar');
+      const tipo = document.getElementById('confTipo').value;
       const dist = Number(document.getElementById('confDist').value || 0);
       const min = Number(document.getElementById('confMin').value || 0);
-      if (dist < 0.1 || min < 1) {
-        setMsg('confMsg', 'Informe distância mínima de 0,1 km e tempo mínimo de 1 min.', 'err');
+      if (tipo !== 'funcional' && dist < 0.1) {
+        setMsg('confMsg', 'Informe distância mínima de 0,1 km.', 'err');
+        return;
+      }
+      if (min < 1) {
+        setMsg('confMsg', 'Informe tempo mínimo de 1 min.', 'err');
         return;
       }
       btn.disabled = true; btn.textContent = 'Salvando...'; setMsg('confMsg', '');
       try {
+        // IMPORTANTE: trajeto NÃO é enviado para o Código.gs / planilha
         const res = await apiPost({
           action: 'registrar_atividade',
           token: atletaToken,
           origem: document.getElementById('confOrigem').value,
-          tipo: document.getElementById('confTipo').value,
+          tipo: tipo,
           data_treino: document.getElementById('confData').value,
           hora_treino: document.getElementById('confHora').value,
           distancia_km: dist,
@@ -1720,8 +2264,13 @@
           fc_max: pendingTreino.fc_max || 0
         });
         if (!res.ok) { setMsg('confMsg', res.erro || 'Não foi possível salvar.', 'err'); return; }
+
+        // Guarda silhueta apenas na memória local para usar no Card Compartilhável
+        if (pendingTreino.trajeto && pendingTreino.trajeto.length >= 2) {
+          ultimoTrajetoLocal = pendingTreino.trajeto;
+        }
         setMsg('confMsg', res.mensagem || 'Treino salvo!', 'ok');
-        setTimeout(() => { fecharModalConfirmacao(); carregarMinhaArea(); }, 900);
+        setTimeout(() => { fecharModalConfirmacao(); carregarMinhaArea(); }, 950);
       } catch {
         setMsg('confMsg', 'Erro de conexão ao salvar treino.', 'err');
       } finally {
@@ -1732,7 +2281,10 @@
     // ==================== CARD COMPARTILHÁVEL (CANVAS) ====================
     function gerarCardSocial(formato) {
       if (!atletaAprovado) return;
-      const r = ultimoResumoAtleta || { nome: 'Atleta', diasAtivos: 0, kmFeito: 0, minTotais: 0, streak: 0 };
+      const r = ultimoResumoAtleta || { nome: 'Atleta', diasAtivos: 0, kmFeito: 0, minTotais: 0, streak: 0, paceTxt: '--:--' };
+      const mostrarPace = document.getElementById('chkCardPace').checked;
+      const mostrarTrajeto = document.getElementById('chkCardTrajeto').checked && ultimoTrajetoLocal.length >= 2;
+
       const canvas = document.getElementById('socialCanvas');
       const w = 1080;
       const h = formato === '9:16' ? 1920 : 1080;
@@ -1758,13 +2310,22 @@
 
         ctx.fillStyle = '#A1A1AA';
         ctx.font = '32px -apple-system, Roboto, sans-serif';
-        ctx.fillText('30 dias em movimento', w / 2, h * 0.29);
+        ctx.fillText('30 dias em movimento', w / 2, h * 0.285);
 
         ctx.fillStyle = '#22C55E';
         ctx.font = 'bold 46px -apple-system, Roboto, sans-serif';
-        ctx.fillText(r.nome, w / 2, h * 0.40);
+        ctx.fillText(r.nome, w / 2, h * 0.37);
 
-        const yBase = h * 0.56;
+        if (mostrarTrajeto) {
+          const ty = formato === '9:16' ? h * 0.42 : h * 0.41;
+          const th = formato === '9:16' ? 280 : 170;
+          desenharSilhueta(ctx, ultimoTrajetoLocal, w * 0.20, ty, w * 0.60, th, 8);
+        }
+
+        const yBase = mostrarTrajeto
+          ? (formato === '9:16' ? h * 0.65 : h * 0.68)
+          : (formato === '9:16' ? h * 0.54 : h * 0.56);
+
         const stats = [
           { lbl: 'DIAS ATIVOS', val: `${r.diasAtivos}/30`, cor: '#22C55E' },
           { lbl: 'DISTÂNCIA', val: `${r.kmFeito.toFixed(1)} km`, cor: '#F59E0B' },
@@ -1773,22 +2334,28 @@
         stats.forEach((s, i) => {
           const x = (w / 4) * (i + 1);
           ctx.fillStyle = s.cor;
-          ctx.font = 'bold 64px -apple-system, Roboto, sans-serif';
+          ctx.font = 'bold 62px -apple-system, Roboto, sans-serif';
           ctx.fillText(s.val, x, yBase);
           ctx.fillStyle = '#A1A1AA';
           ctx.font = '24px -apple-system, Roboto, sans-serif';
           ctx.fillText(s.lbl, x, yBase + 42);
         });
 
+        if (mostrarPace && r.paceTxt && r.paceTxt !== '--:--') {
+          ctx.fillStyle = '#E4E4E7';
+          ctx.font = 'bold 34px -apple-system, Roboto, sans-serif';
+          ctx.fillText(`RITMO MÉDIO: ${r.paceTxt}/km`, w / 2, yBase + (formato === '9:16' ? 140 : 115));
+        }
+
         ctx.fillStyle = '#71717A';
         ctx.font = '28px -apple-system, Roboto, sans-serif';
-        ctx.fillText('desafio-rota-ativa.vercel.app', w / 2, h * 0.88);
+        ctx.fillText('desafio-rota-ativa.vercel.app', w / 2, h * 0.90);
         document.getElementById('cardPreviewBox').classList.remove('hidden');
       };
 
       const logo = new Image();
       logo.onload = () => {
-        ctx.drawImage(logo, w / 2 - 64, h * 0.10, 128, 128);
+        ctx.drawImage(logo, w / 2 - 64, h * 0.09, 128, 128);
         drawContent();
       };
       logo.onerror = drawContent;
@@ -1804,31 +2371,51 @@
       a.click();
     }
 
-    // ==================== RANKING PÚBLICO ====================
+    // ==================== RANKING PÚBLICO COM FILTROS ====================
+    function filtrarRanking(categoria) {
+      filtroRankingAtual = categoria;
+      ['TODOS', '3K', '5K', '10K'].forEach(c => {
+        document.getElementById('rf-' + c).classList.toggle('active', c === categoria);
+      });
+      renderizarRanking();
+    }
+
+    function renderizarRanking() {
+      const box = document.getElementById('rankingLista');
+      const filtrada = filtroRankingAtual === 'TODOS'
+        ? rankingCache
+        : rankingCache.filter(item => String(item.ritmo || '').toUpperCase() === filtroRankingAtual);
+
+      if (!filtrada.length) {
+        box.innerHTML = `<p class="small">${filtroRankingAtual === 'TODOS'
+          ? 'O ranking será preenchido assim que os primeiros treinos forem aprovados.'
+          : `Ainda não há atletas aprovados na categoria ${filtroRankingAtual}.`}</p>`;
+        return;
+      }
+
+      box.innerHTML = filtrada.map((item, i) => {
+        const cls = i === 0 ? 'pos-1' : i === 1 ? 'pos-2' : i === 2 ? 'pos-3' : '';
+        return `
+          <div class="list-row">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="pos-badge ${cls}">${i + 1}</div>
+              <div>
+                <strong>${item.nome || 'Atleta'}</strong> <span class="tag-diario">${item.ritmo || ''}</span>
+                <div class="small">${item.cidade || ''} · ${item.dias_ativos ?? 0}d ativos · ${item.minutos_ativos ?? 0} min</div>
+              </div>
+            </div>
+            <strong style="color: var(--green);">${Number(item.km || 0).toFixed(1)} km</strong>
+          </div>`;
+      }).join('');
+    }
+
     async function carregarRanking() {
       const box = document.getElementById('rankingLista');
       box.innerHTML = '<p class="small">Atualizando ranking...</p>';
       try {
         const res = await apiPost({ action: 'ranking' });
-        const lista = res.ranking || [];
-        if (!lista.length) {
-          box.innerHTML = '<p class="small">O ranking será preenchido assim que os primeiros treinos forem aprovados.</p>';
-          return;
-        }
-        box.innerHTML = lista.map((item, i) => {
-          const cls = i === 0 ? 'pos-1' : i === 1 ? 'pos-2' : i === 2 ? 'pos-3' : '';
-          return `
-            <div class="list-row">
-              <div style="display:flex; align-items:center; gap:10px;">
-                <div class="pos-badge ${cls}">${i + 1}</div>
-                <div>
-                  <strong>${item.nome || 'Atleta'}</strong>
-                  <div class="small">${item.cidade || ''} · ${item.dias_ativos ?? 0}d ativos · ${item.minutos_ativos ?? 0} min</div>
-                </div>
-              </div>
-              <strong style="color: var(--green);">${Number(item.km || 0).toFixed(1)} km</strong>
-            </div>`;
-        }).join('');
+        rankingCache = res.ranking || [];
+        renderizarRanking();
       } catch {
         box.innerHTML = '<p class="small">Não foi possível carregar o ranking agora.</p>';
       }
@@ -1868,7 +2455,7 @@
           <div class="stat"><strong>${ativ.length}</strong><span>Treinos pend.</span></div>`;
         document.getElementById('admInscricoes').innerHTML = ins.length ? ins.map(p => `
           <div class="list-row" style="flex-direction:column; align-items:stretch;">
-            <div><strong>${p.nome}</strong> <span class="small">(${p.ritmo || ''} · ${p.kit || ''})</span></div>
+            <div><strong>${p.nome}</strong> <span class="small">(${p.ritmo || ''} · ${p.kit || ''} · ${p.tipo_participacao || 'DESAFIO'})</span></div>
             <div class="small">${p.whatsapp || ''} · ${p.cidade || ''}</div>
             <div class="grid-2" style="margin-top:8px;">
               <button class="btn-green btn-sm" onclick="avaliarInscricao('${p.id}','aprovar')">Aprovar</button>
@@ -1877,7 +2464,7 @@
           </div>`).join('') : '<p class="small">Nenhuma inscrição pendente.</p>';
         document.getElementById('admAtividades').innerHTML = ativ.length ? ativ.map(a => `
           <div class="list-row" style="flex-direction:column; align-items:stretch;">
-            <div><strong>${a.participante_nome || a.participante_id}</strong> — ${a.distancia_km} km (${Math.round((a.tempo_seg || 0) / 60)} min)</div>
+            <div><strong>${a.participante_nome || a.participante_id}</strong> — ${a.distancia_km} km (${Math.round((a.tempo_seg || 0) / 60)} min · ${a.tipo || ''})</div>
             ${a.alerta ? `<div class="small" style="color:#F59E0B;">⚠ ${a.alerta}</div>` : ''}
             <div class="grid-2" style="margin-top:8px;">
               <button class="btn-green btn-sm" onclick="avaliarAtividade('${a.id}','aprovar')">Aprovar</button>
