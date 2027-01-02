@@ -498,6 +498,12 @@
       border-radius: 12px;
       margin-bottom: 8px;
     }
+    .rank-val {
+      color: var(--green);
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-size: 14px;
+    }
     .pos-badge {
       min-width: 30px;
       height: 30px;
@@ -507,6 +513,7 @@
       place-items: center;
       font-weight: 900;
       font-size: 13px;
+      flex-shrink: 0;
     }
     .pos-1 { background: #F59E0B; color: #09090B; }
     .pos-2 { background: #D4D4D8; color: #09090B; }
@@ -728,7 +735,7 @@
               </linearGradient>
             </defs>
             <circle cx="18" cy="38" r="6" fill="#22C55E"/>
-            <text x="18" y="53" fill="#A1A1AA" font-size="9" text-anchor="middle" font-weight="700" id="svgDataIni">12/01</text>
+            <text x="20" y="53" fill="#A1A1AA" font-size="9" text-anchor="middle" font-weight="700" id="svgDataIni">12/01</text>
             <circle cx="130" cy="30" r="4" fill="#F59E0B"/>
             <text x="130" y="48" fill="#A1A1AA" font-size="9" text-anchor="middle">CHECKPOINT</text>
             <circle cx="302" cy="18" r="6" fill="#FAFAFA" stroke="#22C55E" stroke-width="2.5"/>
@@ -1120,9 +1127,9 @@
 
         <!-- Calendário 30 dias (12/01 a 10/02/2027) -->
         <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h3 id="calTitulo">Constância (12/01 a 10/02)</h3>
-            <span id="streakTxt" class="small" style="color: var(--amber); font-weight: 800;">Sequência: 0d</span>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <h3 id="calTitulo" style="margin-bottom:0;">Constância (12/01 a 10/02)</h3>
+            <span id="streakTxt" class="small" style="color: var(--amber); font-weight: 800; white-space:nowrap;">Sequência: 0d</span>
           </div>
           <div id="calGrid" class="cal-grid"></div>
         </div>
@@ -1377,11 +1384,49 @@
     let pendingTreino = { fc_max: 0, trajeto: [] };
     let ultimoTrajetoLocal = []; // Mantido só na memória do celular (nunca vai para planilha)
 
-    // ==================== HELPERS DE FORMATAÇÃO ====================
-    function isoParaBr(iso, comAno = true) {
-      if (!iso || !/^\d{4}-\d{2}-\d{2}/.test(iso)) return iso || '';
-      const [y, m, d] = iso.slice(0, 10).split('-');
+    // ==================== HELPERS DE DATA & FORMATAÇÃO (BLINDADOS) ====================
+    function normalizarDataIso(val, fallback = '2027-01-12') {
+      if (!val) return fallback;
+      const s = String(val).trim();
+      // Caso 1: já está em YYYY-MM-DD (ou ISO completo)
+      if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+      // Caso 2: está em DD/MM/YYYY
+      const br = s.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+      if (br) return `${br[3]}-${br[2]}-${br[1]}`;
+      // Caso 3: objeto Date serializado pelo Sheets ("Tue Jan 12 2027 00:00:00 GMT-0300...")
+      const parsed = new Date(s);
+      if (!isNaN(parsed.getTime())) {
+        const y = parsed.getFullYear();
+        const m = String(parsed.getMonth() + 1).padStart(2, '0');
+        const d = String(parsed.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+      return fallback;
+    }
+
+    function isoParaBr(val, comAno = true) {
+      const iso = normalizarDataIso(val, '');
+      if (!iso) return '';
+      const [y, m, d] = iso.split('-');
       return comAno ? `${d}/${m}/${y}` : `${d}/${m}`;
+    }
+
+    function atualizarLabelsDatas() {
+      const iniBr = isoParaBr(dataInicioEdicaoIso, false);
+      const fimBr = isoParaBr(dataFimEdicaoIso, true);
+      const iniBrFull = isoParaBr(dataInicioEdicaoIso, true);
+      const fimBrShort = isoParaBr(dataFimEdicaoIso, false);
+
+      const hero = document.getElementById('heroPeriodo');
+      if (hero) hero.textContent = `Edição Teste · ${iniBr} a ${fimBr}`;
+      const svgIni = document.getElementById('svgDataIni');
+      if (svgIni) svgIni.textContent = iniBr;
+      const svgFim = document.getElementById('svgDataFim');
+      if (svgFim) svgFim.textContent = fimBrShort;
+      const aceite = document.getElementById('aceiteDataIni');
+      if (aceite) aceite.textContent = iniBrFull;
+      const calTit = document.getElementById('calTitulo');
+      if (calTit) calTit.textContent = `Constância (${iniBr} a ${fimBrShort})`;
     }
 
     function formatarPace(distKm, tempoMin) {
@@ -1627,19 +1672,11 @@
         const data = await apiPost({ action: 'publico' });
         if (!data.ok || !data.edicao) return;
 
-        dataInicioEdicaoIso = data.edicao.data_inicio || dataInicioEdicaoIso;
-        dataFimEdicaoIso = data.edicao.data_fim || dataFimEdicaoIso;
+        dataInicioEdicaoIso = normalizarDataIso(data.edicao.data_inicio, '2027-01-12');
+        dataFimEdicaoIso = normalizarDataIso(data.edicao.data_fim, '2027-02-10');
         if (data.whatsapp_comprovantes) whatsappAtendimento = data.whatsapp_comprovantes;
 
-        const iniBr = isoParaBr(dataInicioEdicaoIso, false);
-        const fimBr = isoParaBr(dataFimEdicaoIso, true);
-        const iniBrFull = isoParaBr(dataInicioEdicaoIso, true);
-
-        document.getElementById('heroPeriodo').textContent = `Edição Teste · ${iniBr} a ${fimBr}`;
-        document.getElementById('svgDataIni').textContent = iniBr;
-        document.getElementById('svgDataFim').textContent = isoParaBr(dataFimEdicaoIso, false);
-        document.getElementById('aceiteDataIni').textContent = iniBrFull;
-        document.getElementById('calTitulo').textContent = `Constância (${iniBr} a ${isoParaBr(dataFimEdicaoIso, false)})`;
+        atualizarLabelsDatas();
 
         document.getElementById('btnWhatsDuvida').href =
           `https://wa.me/${whatsappAtendimento}?text=${encodeURIComponent('Olá! Tenho uma dúvida sobre o Desafio Rota Ativa.')}`;
@@ -1651,7 +1688,7 @@
           document.getElementById('statSocial').textContent = aprovados;
           document.getElementById('statSocialLabel').textContent = 'Inscritos ativos';
         } else {
-          document.getElementById('statSocial').textContent = iniBr;
+          document.getElementById('statSocial').textContent = isoParaBr(dataInicioEdicaoIso, false);
           document.getElementById('statSocialLabel').textContent = 'Largada oficial';
         }
 
@@ -1778,8 +1815,9 @@
 
     function calcularMaiorSequencia(diasLista) {
       if (!diasLista || !diasLista.length) return 0;
-      const set = new Set(diasLista);
+      const set = new Set(diasLista.map(d => normalizarDataIso(d, '')).filter(Boolean));
       const datas = [...set].sort();
+      if (!datas.length) return 0;
       let max = 1, cur = 1;
       for (let i = 1; i < datas.length; i++) {
         const diff = (new Date(datas[i] + 'T12:00:00') - new Date(datas[i - 1] + 'T12:00:00')) / 86400000;
@@ -1791,8 +1829,11 @@
 
     function renderizarCalendario(diasLista) {
       const grid = document.getElementById('calGrid');
-      const set = new Set(diasLista || []);
-      const inicio = new Date((dataInicioEdicaoIso || '2027-01-12') + 'T12:00:00');
+      const set = new Set((diasLista || []).map(d => normalizarDataIso(d, '')).filter(Boolean));
+      const iniIso = normalizarDataIso(dataInicioEdicaoIso, '2027-01-12');
+      const inicio = new Date(iniIso + 'T12:00:00');
+      if (isNaN(inicio.getTime())) return;
+
       const hoje = new Date().toISOString().slice(0, 10);
       let html = '';
       for (let i = 0; i < 30; i++) {
@@ -1819,7 +1860,7 @@
         const km = Number(a.distancia_km || 0);
         const pct = Math.max(12, Math.round((km / maxKm) * 100));
         const cor = km >= 5 ? '#22C55E' : (km >= 3 ? '#F59E0B' : '#EF4444');
-        const lbl = (a.data_treino || '').slice(5, 10).split('-').reverse().join('/');
+        const lbl = isoParaBr(a.data_treino || '', false) || '--/--';
         return `<div class="bar-col" title="${km.toFixed(2)} km">
           <div class="bar-fill" style="height:${pct}%; background:${cor};"></div>
           <div class="bar-lbl">${lbl}</div>
@@ -1850,8 +1891,9 @@
         if (!res.ok) { sairAtleta(); return; }
 
         if (res.edicao && res.edicao.data_inicio) {
-          dataInicioEdicaoIso = res.edicao.data_inicio;
-          dataFimEdicaoIso = res.edicao.data_fim || dataFimEdicaoIso;
+          dataInicioEdicaoIso = normalizarDataIso(res.edicao.data_inicio, '2027-01-12');
+          dataFimEdicaoIso = normalizarDataIso(res.edicao.data_fim, '2027-02-10');
+          atualizarLabelsDatas();
         }
 
         const p = res.participante || {};
@@ -1933,9 +1975,9 @@
                 <strong>${t.distancia_km > 0 ? Number(t.distancia_km).toFixed(2) + ' km' : (t.tempo_min || 0) + ' min'}</strong>
                 <span class="small" style="text-transform:capitalize;">${t.tipo || ''}</span>
                 ${isDiario ? '<span class="tag-diario">só diário</span>' : ''}
-                <div class="small">${t.data_treino || ''} · ${t.tempo_min || 0} min${paceStr} · ${t.origem || 'treino'}${t.fc_media ? ` · ${t.fc_media} bpm` : ''}</div>
+                <div class="small">${isoParaBr(t.data_treino || '', true)} · ${t.tempo_min || 0} min${paceStr} · ${t.origem || 'treino'}${t.fc_media ? ` · ${t.fc_media} bpm` : ''}</div>
               </div>
-              <span class="small" style="font-weight:700; color:${t.estado === 'aprovada' ? '#22C55E' : '#F59E0B'};">${t.estado || 'enviado'}</span>
+              <span class="small" style="font-weight:700; white-space:nowrap; color:${t.estado === 'aprovada' ? '#22C55E' : '#F59E0B'};">${t.estado || 'enviado'}</span>
             </div>`;
         }).join('') : '<p class="small">Nenhum treino registrado ainda.</p>';
       } catch (e) {
@@ -2265,7 +2307,6 @@
         });
         if (!res.ok) { setMsg('confMsg', res.erro || 'Não foi possível salvar.', 'err'); return; }
 
-        // Guarda silhueta apenas na memória local para usar no Card Compartilhável
         if (pendingTreino.trajeto && pendingTreino.trajeto.length >= 2) {
           ultimoTrajetoLocal = pendingTreino.trajeto;
         }
@@ -2294,7 +2335,6 @@
       ctx.fillStyle = '#09090B';
       ctx.fillRect(0, 0, w, h);
 
-      // Faixa semáforo superior
       const grad = ctx.createLinearGradient(0, 0, w, 0);
       grad.addColorStop(0, '#EF4444');
       grad.addColorStop(0.5, '#F59E0B');
@@ -2395,16 +2435,18 @@
 
       box.innerHTML = filtrada.map((item, i) => {
         const cls = i === 0 ? 'pos-1' : i === 1 ? 'pos-2' : i === 2 ? 'pos-3' : '';
+        const diasNum = Number(item.dias_ativos ?? 0);
+        const diasTxt = `${diasNum}d ${diasNum === 1 ? 'ativo' : 'ativos'}`;
         return `
           <div class="list-row">
-            <div style="display:flex; align-items:center; gap:10px;">
+            <div style="display:flex; align-items:center; gap:10px; min-width:0;">
               <div class="pos-badge ${cls}">${i + 1}</div>
-              <div>
+              <div style="min-width:0;">
                 <strong>${item.nome || 'Atleta'}</strong> <span class="tag-diario">${item.ritmo || ''}</span>
-                <div class="small">${item.cidade || ''} · ${item.dias_ativos ?? 0}d ativos · ${item.minutos_ativos ?? 0} min</div>
+                <div class="small">${item.cidade || ''} · ${diasTxt} · ${item.minutos_ativos ?? 0} min</div>
               </div>
             </div>
-            <strong style="color: var(--green);">${Number(item.km || 0).toFixed(1)} km</strong>
+            <strong class="rank-val">${Number(item.km || 0).toFixed(1)} km</strong>
           </div>`;
       }).join('');
     }
